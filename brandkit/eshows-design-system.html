@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta name="robots" content="noindex" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>eshows · Design System v0.27</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=Geist:wght@300;400;500;600;700;800&family=Zilla+Slab:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css" />
+
+<link rel="stylesheet" href="eshows-system.css" />
+</head>
+<body>
+
+<!-- Fundo vivo · orbs + grade (mesma iluminação do Cards Lab) -->
+<div class="backdrop" aria-hidden="true">
+  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+</div>
+
+<!-- ===================== TOPBAR ===================== -->
+<header class="topbar">
+  <div class="topbar__brand">
+    <svg viewBox="0 0 636.16 185.7" aria-label="eshows">
+      <g transform="translate(290.8 149.07) rotate(.34)" fill="currentColor"><path d="M18.4 -21.6Q18.8 -15.5 22.6 -12.8Q26.4 -10.1 32.6 -10.1Q36.0 -10.1 39.6 -10.8Q43.1 -11.4 46.3 -12.6Q47.4 -10.6 48.2 -7.8Q49.0 -5.0 49.1 -1.8Q41.3 1.2 31.5 1.2Q24.3 1.2 19.1 -0.8Q13.9 -2.8 10.7 -6.4Q7.4 -9.9 5.9 -14.8Q4.3 -19.8 4.3 -25.6Q4.3 -31.3 5.9 -36.3Q7.5 -41.3 10.7 -45.0Q13.8 -48.7 18.5 -50.9Q23.2 -53.0 29.4 -53.0Q34.8 -53.0 39.0 -51.1Q43.2 -49.2 46.2 -45.9Q49.1 -42.6 50.6 -38.1Q52.1 -33.5 52.1 -28.3Q52.1 -26.4 52.0 -24.5Q51.8 -22.7 51.6 -21.6ZM38.7 -31.5Q38.5 -36.3 36.1 -39.3Q33.6 -42.2 29.2 -42.2Q24.2 -42.2 21.6 -39.4Q19.0 -36.6 18.5 -31.5Z M73.4 -22.6Q67.8 -24.2 64.6 -27.3Q61.5 -30.5 61.5 -36.8Q61.5 -44.4 66.9 -48.7Q72.4 -53.0 81.8 -53.0Q85.7 -53.0 89.6 -52.3Q93.4 -51.6 97.3 -50.2Q97.1 -47.6 96.3 -44.8Q95.5 -42.0 94.4 -39.9Q92.0 -40.9 89.0 -41.7Q86.1 -42.4 82.9 -42.4Q79.5 -42.4 77.6 -41.4Q75.7 -40.3 75.7 -38.0Q75.7 -35.8 77.1 -34.9Q78.4 -34.0 80.9 -33.2L86.6 -31.5Q89.4 -30.7 91.7 -29.5Q94.0 -28.4 95.6 -26.7Q97.2 -25.0 98.1 -22.5Q99.0 -20.0 99.0 -16.3Q99.0 -12.6 97.4 -9.4Q95.9 -6.2 92.9 -3.9Q90.0 -1.5 85.7 -0.2Q81.5 1.2 76.2 1.2Q73.8 1.2 71.8 1.1Q69.8 0.9 67.9 0.6Q66.1 0.2 64.3 -0.3Q62.5 -0.8 60.4 -1.6Q60.6 -4.3 61.3 -7.1Q62.1 -9.8 63.3 -12.4Q66.6 -11.1 69.5 -10.5Q72.5 -9.8 75.7 -9.8Q77.1 -9.8 78.8 -10.1Q80.4 -10.3 81.8 -11.0Q83.2 -11.6 84.2 -12.7Q85.1 -13.7 85.1 -15.4Q85.1 -17.8 83.7 -18.9Q82.2 -20.0 79.6 -20.8Z M109.3 -73.3Q111.0 -73.6 112.8 -73.7Q114.6 -73.8 116.3 -73.8Q118.0 -73.8 119.8 -73.7Q121.6 -73.6 123.4 -73.3V-45.7Q124.1 -46.6 125.3 -47.9Q126.5 -49.1 128.2 -50.3Q129.9 -51.4 132.3 -52.2Q134.7 -53.0 137.8 -53.0Q146.4 -53.0 150.9 -48.2Q155.3 -43.4 155.3 -33.1V0.1Q153.5 0.4 151.7 0.5Q149.9 0.6 148.2 0.6Q146.5 0.6 144.7 0.5Q142.9 0.4 141.1 0.1V-29.3Q141.1 -34.7 139.4 -37.6Q137.7 -40.5 133.6 -40.5Q131.9 -40.5 130.1 -40.0Q128.3 -39.5 126.8 -38.1Q125.4 -36.6 124.4 -34.0Q123.4 -31.4 123.4 -27.2V0.1Q121.6 0.4 119.8 0.5Q118.0 0.6 116.3 0.6Q114.6 0.6 112.9 0.5Q111.1 0.4 109.3 0.1Z M190.2 1.2Q183.9 1.2 179.3 -0.9Q174.6 -2.9 171.5 -6.6Q168.5 -10.2 166.9 -15.1Q165.4 -20.1 165.4 -25.8Q165.4 -31.5 166.9 -36.5Q168.5 -41.5 171.5 -45.2Q174.6 -48.8 179.3 -50.9Q183.9 -53.0 190.2 -53.0Q196.5 -53.0 201.3 -50.9Q206.0 -48.8 209.1 -45.2Q212.2 -41.5 213.7 -36.5Q215.2 -31.5 215.2 -25.8Q215.2 -20.1 213.7 -15.1Q212.2 -10.2 209.1 -6.6Q206.0 -2.9 201.3 -0.9Q196.5 1.2 190.2 1.2ZM190.2 -9.6Q195.8 -9.6 198.3 -13.8Q200.8 -18.0 200.8 -25.8Q200.8 -33.6 198.3 -37.8Q195.8 -41.9 190.2 -41.9Q184.7 -41.9 182.3 -37.8Q179.8 -33.6 179.8 -25.8Q179.8 -18.0 182.3 -13.8Q184.7 -9.6 190.2 -9.6Z M220.1 -51.7Q222.4 -52.2 224.5 -52.3Q226.5 -52.4 227.9 -52.4Q229.9 -52.4 231.8 -52.3Q233.8 -52.2 235.5 -51.8L243.8 -13.5L253.4 -51.8Q256.5 -52.4 260.2 -52.4Q262.8 -52.3 264.5 -52.2Q266.2 -52.1 267.5 -51.8L277.0 -14.2L285.2 -51.8Q286.9 -52.1 288.4 -52.3Q289.9 -52.4 291.8 -52.4Q293.2 -52.4 295.2 -52.3Q297.1 -52.2 299.5 -51.7L283.4 0.0Q281.6 0.3 279.5 0.4Q277.5 0.5 276.1 0.5Q274.6 0.5 272.7 0.4Q270.9 0.3 269.2 -0.1L259.7 -34.4L250.0 0.0Q248.1 0.3 246.0 0.4Q244.0 0.5 242.6 0.5Q241.2 0.5 239.3 0.4Q237.5 0.3 235.8 -0.1Z M317.3 -22.6Q311.7 -24.2 308.5 -27.3Q305.4 -30.5 305.4 -36.8Q305.4 -44.4 310.8 -48.7Q316.3 -53.0 325.7 -53.0Q329.6 -53.0 333.4 -52.3Q337.2 -51.6 341.2 -50.2Q341.0 -47.6 340.1 -44.8Q339.3 -42.0 338.2 -39.9Q335.8 -40.9 332.9 -41.7Q330.0 -42.4 326.8 -42.4Q323.4 -42.4 321.5 -41.4Q319.6 -40.3 319.6 -38.0Q319.6 -35.8 320.9 -34.9Q322.3 -34.0 324.8 -33.2L330.5 -31.5Q333.3 -30.7 335.6 -29.5Q337.8 -28.4 339.4 -26.7Q341.1 -25.0 342.0 -22.5Q342.9 -20.0 342.9 -16.3Q342.9 -12.6 341.3 -9.4Q339.7 -6.2 336.8 -3.9Q333.8 -1.5 329.6 -0.2Q325.4 1.2 320.1 1.2Q317.7 1.2 315.7 1.1Q313.7 0.9 311.8 0.6Q310.0 0.2 308.2 -0.3Q306.4 -0.8 304.2 -1.6Q304.5 -4.3 305.2 -7.1Q306.0 -9.8 307.2 -12.4Q310.5 -11.1 313.4 -10.5Q316.4 -9.8 319.6 -9.8Q321.0 -9.8 322.7 -10.1Q324.3 -10.3 325.7 -11.0Q327.1 -11.6 328.1 -12.7Q329.0 -13.7 329.0 -15.4Q329.0 -17.8 327.6 -18.9Q326.1 -20.0 323.5 -20.8Z"/></g>
+      <path fill="#f05a28" d="M257.85,37.31c-4.58-1.34-12.87.78-12.87.78.17-.06.25-.09.41-.15-35.14,7.55-69.08,8.21-104.56,2.52-9.35-1.73-14.01-2.81-23.29-5.42,0,0,.01,0,.01,0,0,0-8.7-2.63-14.13-1.22-3.19.83-3.82,2.96-3.81,4.62.95,5.95,1.42,8.92,2.37,14.87,3.57,22.43,7.14,44.85,10.71,67.28.02.49,0,1.81-.97,2.55-1.19.92-3.48.68-3.48.68-16.49-2.4-32.51-5.68-48.61-10,0,0-2.21-.68-3.89-2.52-.84-.91-1.43-1.98-1.82-2.82-6.81-25.14-13.62-50.29-20.43-75.44-.87-2.4-2.97-7.22-7.4-13.1-6.22-8.28-13.15-13.88-13.15-13.88.13.08.2.12.33.2-.74-.61-1.11-.91-1.85-1.54.08.1.12.14.2.23C11.62,4.97,4.74-1.05,1.63.16-1.51,1.39.85,9.44.85,9.44h0c8.51,30.9,17.02,61.81,25.54,92.72l1.8,6.54c1.83,6.64,2.74,9.96,4.57,16.61,1.08,2.88,3.14,7.47,6.43,11.34,4.93,5.8,9.91,6.67,10.53,6.77,27.29,3.83,54.43,5.66,81.99,5.64.64-.01,5.81-.26,9.42-3.31,3.89-3.28,3.64-7.7,3.64-7.7.06.12.09.19.14.31-.2-4.71-.3-7.06-.49-11.77-.85-20.34-1.7-40.68-2.55-61.02.16-.54.57-1.29,1.61-1.72,1.72-.72,4.72-.36,4.72-.36,21.56,2.25,42.39,2.35,63.97.25,0,0,2.92-.33,4.42.34.88.39,1.14,1.07,1.2,1.57-2.99,12.75-5.98,25.5-8.97,38.24h0s-1.04,4.2,2.81,6.41c3.58,2.05,9.36,1.04,10.08.9.52-.1.78-.16,1.29-.26.73-.15,6.56-1.5,11.68-5.37,5.52-4.17,6.94-8.54,6.94-8.54h0c4.98-14.26,9.96-28.53,14.94-42.79,0,0,0,0,.01,0,1.64-4.69,2.46-7.03,4.09-11.72.33-1.12.92-4.12-2.83-5.22"/>
+      <path fill="#fbaf3f" d="M242.14,163.18h0s4.78-.77,9.69-4.95c4.65-3.96,6.78-8.66,7.03-9.23,0,0,0,0,0-.01,0-.03.02-.05.02-.05h0c.85-1.97,1.28-2.96,2.13-4.93,15.72-36.48,31.43-72.95,47.15-109.43h0s0-.02.02-.05t0-.01c.24-.57,2.14-5.09-.92-5.71-3.24-.66-10.31,3.24-10.31,3.24-.73.39-1.09.57-1.82.95h0s-7.13,3.56-13.48,9c-4.32,3.7-6.19,6.74-6.96,8.38-11.69,29.9-23.38,59.8-35.07,89.7-.37.59-.94,1.36-1.75,2.02-1.54,1.26-3.52,1.74-3.52,1.74-14.17,3.21-28.48,5.81-42.86,7.85,0,0-2,.25-3.02-.5-.73-.53-.83-1.46-.82-1.95l10.94-61.05c.1-.96.19-4.23-3.92-6.41-4.79-2.55-12.5-2.28-12.5-2.28.03,0,.04,0,.06,0-.64.02-.96.02-1.59.03.02,0,.03,0,.05,0,0,0-7.71-.02-13.18,2.81-3.95,2.04-5.02,4.79-5.32,6.2-.69,21.41-1.39,42.83-2.08,64.24-.18.51-.51,1.13-1.1,1.63-1.23,1.04-3.25,1.25-3.25,1.25-14.48,1.17-29.01,1.83-43.54,2.02,0,0-2.02-.01-3.43-1.14-1.42-1.14-1.84-3.07-1.84-3.07-3.25-16.66-6.5-33.32-9.76-49.99-.58-1.8-2.13-5.33-6.07-8.9-5.51-5-12.33-7.17-12.33-7.17.01,0,.02,0,.03,0-.55-.18-.83-.27-1.38-.46.01.01.02.01.04.02,0,0-6.81-2.47-10.39.01-3.61,2.5-1.86,8.65-1.86,8.65h0c5.25,20.58,10.5,41.15,15.75,61.73.99,3.88,1.48,5.81,2.47,9.68.6,2.37.91,3.56,1.51,5.94h0s1.49,6.15,6.04,9.89c4.5,3.7,9.31,2.74,9.31,2.74,47.27-7.48,94.69-13.96,141.8-22.41"/>
+    </svg>
+      <span class="meta">Design System · v0.27</span>
+  </div>
+  <nav class="topbar__nav">
+    <a href="#cores">Cores</a>
+    <a href="#tipografia">Tipo</a>
+    <a href="#espacamento">Ritmo</a>
+    <a href="#iconografia">Ícones</a>
+    <a href="#glass">Glass</a>
+    <a href="#cards-lab">Cards</a>
+    <a href="#componentes">Componentes</a>
+    <a href="#a11y">A11y</a>
+    <a href="eshows-brand-kit.html">Brand Kit →</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="true">
+      <i class="ph-light ph-moon" id="themeIcon"></i>
+      <span id="themeLabel">Dark</span>
+    </button>
+  </nav>
+</header>
+
+<div class="container">
+
+<section class="hero" id="top"><style>.hero > *:not(.hero-mark){position:relative; z-index:1;}</style><svg class="hero-mark" viewBox="0 0 308.99 185.7" aria-hidden="true" style="position:absolute; top:50%; right:-5%; height:135%; width:auto; transform:translateY(-50%) rotate(-8deg); pointer-events:none; z-index:0; mix-blend-mode:var(--mark-blend, soft-light);"><defs><linearGradient id="hmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f05a28"/><stop offset="1" stop-color="#fbaf3f"/></linearGradient></defs><path fill="url(#hmB)" opacity="0.55" d="M257.85,37.31c-4.58-1.34-12.87.78-12.87.78c-35.14,7.55-69.08,8.21-104.56,2.52c-9.35-1.73-14.01-2.81-23.29-5.42c0,0-8.7-2.63-14.13-1.22c-3.19.83-3.82,2.96-3.81,4.62c.95,5.95,1.42,8.92,2.37,14.87c3.57,22.43,7.14,44.85,10.71,67.28c.02.49,0,1.81-.97,2.55c-1.19.92-3.48.68-3.48.68c-16.49-2.4-32.51-5.68-48.61-10c0,0-2.21-.68-3.89-2.52c-.84-.91-1.43-1.98-1.82-2.82c-6.81-25.14-13.62-50.29-20.43-75.44c-.87-2.4-2.97-7.22-7.4-13.1c-6.22-8.28-13.15-13.88-13.15-13.88C11.62,4.97,4.74-1.05,1.63.16C-1.51,1.39.85,9.44.85,9.44c8.51,30.9,17.02,61.81,25.54,92.72l1.8,6.54c1.83,6.64,2.74,9.96,4.57,16.61c1.08,2.88,3.14,7.47,6.43,11.34c4.93,5.8,9.91,6.67,10.53,6.77c27.29,3.83,54.43,5.66,81.99,5.64c.64-.01,5.81-.26,9.42-3.31c3.89-3.28,3.64-7.7,3.64-7.7c-.2-4.71-.3-7.06-.49-11.77c-.85-20.34-1.7-40.68-2.55-61.02c.16-.54.57-1.29,1.61-1.72c1.72-.72,4.72-.36,4.72-.36c21.56,2.25,42.39,2.35,63.97.25c0,0,2.92-.33,4.42.34c.88.39,1.14,1.07,1.2,1.57c-2.99,12.75-5.98,25.5-8.97,38.24c0,0-1.04,4.2,2.81,6.41c3.58,2.05,9.36,1.04,10.08.9c.52-.1.78-.16,1.29-.26c.73-.15,6.56-1.5,11.68-5.37c5.52-4.17,6.94-8.54,6.94-8.54c4.98-14.26,9.96-28.53,14.94-42.79c1.64-4.69,2.46-7.03,4.09-11.72c.33-1.12.92-4.12-2.83-5.22"/><path fill="url(#hmB)" opacity="0.75" d="M242.14,163.18s4.78-.77,9.69-4.95c4.65-3.96,6.78-8.66,7.03-9.23c.85-1.97,1.28-2.96,2.13-4.93c15.72-36.48,31.43-72.95,47.15-109.43c.24-.57,2.14-5.09-.92-5.71c-3.24-.66-10.31,3.24-10.31,3.24c-.73.39-1.09.57-1.82.95c0,0-7.13,3.56-13.48,9c-4.32,3.7-6.19,6.74-6.96,8.38c-11.69,29.9-23.38,59.8-35.07,89.7c-.37.59-.94,1.36-1.75,2.02c-1.54,1.26-3.52,1.74-3.52,1.74c-14.17,3.21-28.48,5.81-42.86,7.85c0,0-2,.25-3.02-.5c-.73-.53-.83-1.46-.82-1.95l10.94-61.05c.1-.96.19-4.23-3.92-6.41c-4.79-2.55-12.5-2.28-12.5-2.28c-.64.02-.96.02-1.59.03c0,0-7.71-.02-13.18,2.81c-3.95,2.04-5.02,4.79-5.32,6.2c-.69,21.41-1.39,42.83-2.08,64.24c-.18.51-.51,1.13-1.1,1.63c-1.23,1.04-3.25,1.25-3.25,1.25c-14.48,1.17-29.01,1.83-43.54,2.02c0,0-2.02-.01-3.43-1.14c-1.42-1.14-1.84-3.07-1.84-3.07c-3.25-16.66-6.5-33.32-9.76-49.99c-.58-1.8-2.13-5.33-6.07-8.9c-5.51-5-12.33-7.17-12.33-7.17c-.55-.18-.83-.27-1.38-.46c0,0-6.81-2.47-10.39.01c-3.61,2.5-1.86,8.65-1.86,8.65c5.25,20.58,10.5,41.15,15.75,61.73c.99,3.88,1.48,5.81,2.47,9.68c.6,2.37.91,3.56,1.51,5.94s1.49,6.15,6.04,9.89c4.5,3.7,9.31,2.74,9.31,2.74c47.27-7.48,94.69-13.96,141.8-22.41"/></svg>
+  <span class="hero__eyebrow">Design System · v0.27 · 2026</span>
+  <h1 class="hero__title">O sistema visual<br/>da <span class="accent">eshows</span></h1>
+  <p class="hero__lede">
+    Tokens, ritmo, superfície de vidro, componentes, movimento e acessibilidade:
+    as peças de produto e interface que constroem qualquer tela eshows.
+  </p>
+  <div class="hero__meta">
+    <span class="pill"><span class="dot"></span>Tokens · cor · tipo · ícone</span>
+    <span class="pill"><span class="dot"></span>Liquid glass · dark first</span>
+    <span class="pill"><span class="dot"></span>WCAG AA mínimo</span>
+    <span class="pill"><span class="dot"></span>prefers-reduced-motion</span>
+  </div>
+</section>
+
+<section id="cores">
+  <div class="section-header">
+    <h2>Paleta de cor</h2>
+    <span class="index">04 · cor</span>
+  </div>
+
+  <p class="t-lede" style="margin-bottom: var(--s-5); max-width: 70ch;">
+    Clique em qualquer swatch para copiar o hex. <strong>Brand primary é acento</strong>,
+    nunca carrega texto pequeno. Use <strong>primary-deep</strong> para botões com texto branco
+    (passa WCAG AA com 5:1).
+  </p>
+
+  <h3 class="t-h4" style="margin-bottom: var(--s-3); color: var(--text-brand);">Brand</h3>
+  <div class="swatch-grid" style="margin-bottom: var(--s-6);">
+
+    <div class="swatch" data-hex="#f05a28">
+      <div class="swatch__chip" style="background:#f05a28;"><span class="copy-hint">copiar</span></div>
+      <div class="swatch__info">
+        <div class="swatch__name">Primary</div>
+        <div class="swatch__token">--brand-primary</div>
+        <div class="swatch__hex">#f05a28</div>
+        <div class="swatch__meta">Acento puro · CTA hero · ícones · hairlines</div>
+      </div>
+    </div>
+
+    <div class="swatch" data-hex="#d63d15">
+      <div class="swatch__chip" style="background:#d63d15;"><span class="copy-hint">copiar</span></div>
+      <div class="swatch__info">
+        <div class="swatch__name">Primary Deep</div>
+        <div class="swatch__token">--brand-primary-deep</div>
+        <div class="swatch__hex">#d63d15</div>
+        <div class="swatch__meta">Texto branco em botões (WCAG AA ~5:1)</div>
+      </div>
+    </div>
+
+    <div class="swatch" data-hex="#b33212">
+      <div class="swatch__chip" style="background:#b33212;"><span class="copy-hint">copiar</span></div>
+      <div class="swatch__info">
+        <div class="swatch__name">Primary Darker</div>
+        <div class="swatch__token">--brand-primary-darker</div>
+        <div class="swatch__hex">#b33212</div>
+        <div class="swatch__meta">Active state de botões primary</div>
+      </div>
+    </div>
+
+    <div class="swatch" data-hex="#fbaf3f">
+      <div class="swatch__chip" style="background:#fbaf3f;"><span class="copy-hint">copiar</span></div>
+      <div class="swatch__info">
+        <div class="swatch__name">Secondary</div>
+        <div class="swatch__token">--brand-secondary</div>
+        <div class="swatch__hex">#fbaf3f</div>
+        <div class="swatch__meta">Highlight · sempre com texto preto (10.7:1)</div>
+      </div>
+    </div>
+
+    <div class="swatch" data-hex="#e89320">
+      <div class="swatch__chip" style="background:#e89320;"><span class="copy-hint">copiar</span></div>
+      <div class="swatch__info">
+        <div class="swatch__name">Secondary Deep</div>
+        <div class="swatch__token">--brand-secondary-deep</div>
+        <div class="swatch__hex">#e89320</div>
+        <div class="swatch__meta">Hover do secondary</div>
+      </div>
+    </div>
+
+    <div class="swatch" data-hex="#f05a28">
+      <div class="swatch__chip" style="background:#f05a28;"><span class="copy-hint">copiar</span></div>
+      <div class="swatch__info">
+        <div class="swatch__name">Logo Orange</div>
+        <div class="swatch__token">--logo-orange</div>
+        <div class="swatch__hex">#f05a28</div>
+        <div class="swatch__meta">EXCLUSIVO no SVG do logo · manual eshows</div>
+      </div>
+    </div>
+
+    <div class="swatch" data-hex="#fbaf3f">
+      <div class="swatch__chip" style="background:#fbaf3f;"><span class="copy-hint">copiar</span></div>
+      <div class="swatch__info">
+        <div class="swatch__name">Logo Yellow</div>
+        <div class="swatch__token">--logo-yellow</div>
+        <div class="swatch__hex">#fbaf3f</div>
+        <div class="swatch__meta">EXCLUSIVO no SVG do logo · manual eshows</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="t-h4" style="margin-bottom: var(--s-3); color: var(--text-brand);">Areia · neutros morno-naturais</h3>
+  <div class="swatch-grid" style="margin-bottom: var(--s-6);">
+    <div class="swatch" data-hex="#FAF6F0"><div class="swatch__chip" style="background:#FAF6F0;"><span class="copy-hint">copiar</span></div><div class="swatch__info"><div class="swatch__name">Sand 50</div><div class="swatch__token">--sand-50</div><div class="swatch__hex">#FAF6F0</div><div class="swatch__meta">Texto primary em dark mode</div></div></div>
+    <div class="swatch" data-hex="#F5EFE5"><div class="swatch__chip" style="background:#F5EFE5;"><span class="copy-hint">copiar</span></div><div class="swatch__info"><div class="swatch__name">Sand 100</div><div class="swatch__token">--sand-100</div><div class="swatch__hex">#F5EFE5</div><div class="swatch__meta">BG canvas light</div></div></div>
+    <div class="swatch" data-hex="#EDE4D2"><div class="swatch__chip" style="background:#EDE4D2;"><span class="copy-hint">copiar</span></div><div class="swatch__info"><div class="swatch__name">Sand 200</div><div class="swatch__token">--sand-200</div><div class="swatch__hex">#EDE4D2</div><div class="swatch__meta">BG sunken light · surface alt</div></div></div>
+    <div class="swatch" data-hex="#DDD0B8"><div class="swatch__chip" style="background:#DDD0B8;"><span class="copy-hint">copiar</span></div><div class="swatch__info"><div class="swatch__name">Sand 300</div><div class="swatch__token">--sand-300</div><div class="swatch__hex">#DDD0B8</div><div class="swatch__meta">Divisores, separadores</div></div></div>
+    <div class="swatch" data-hex="#C4B496"><div class="swatch__chip" style="background:#C4B496;"><span class="copy-hint">copiar</span></div><div class="swatch__info"><div class="swatch__name">Sand 400</div><div class="swatch__token">--sand-400</div><div class="swatch__hex">#C4B496</div><div class="swatch__meta">Texto muted em fundos sand</div></div></div>
+    <div class="swatch" data-hex="#9B8B6E"><div class="swatch__chip" style="background:#9B8B6E;"><span class="copy-hint">copiar</span></div><div class="swatch__info"><div class="swatch__name">Sand 500</div><div class="swatch__token">--sand-500</div><div class="swatch__hex">#9B8B6E</div><div class="swatch__meta">Disabled states</div></div></div>
+  </div>
+
+  <h3 class="t-h4" style="margin-bottom: var(--s-3); color: var(--text-brand);">Asfalto · ink</h3>
+  <div class="swatch-grid" style="margin-bottom: var(--s-6);">
+    <div class="swatch" data-hex="#2A2421"><div class="swatch__chip" style="background:#2A2421;"><span class="copy-hint">copiar</span></div><div class="swatch__info"><div class="swatch__name">Ink 50</div><div class="swatch__token">--ink-50</div><div class="swatch__hex">#2A2421</div><div class="swatch__meta">Surface dark alta</div></div></div>
+    <div class="swatch" data-hex="#1F1A18"><div class="swatch__chip" style="background:#1F1A18;"><span class="copy-hint">copiar</span></div><div class="swatch__info"><div class="swatch__name">Ink 100</div><div class="swatch__token">--ink-100</div><div class="swatch__hex">#1F1A18</div><div class="swatch__meta">Card dark elevated</div></div></div>
+    <div class="swatch" data-hex="#1A1614"><div class="swatch__chip" style="background:#1A1614;"><span class="copy-hint">copiar</span></div><div class="swatch__info"><div class="swatch__name">Ink 200</div><div class="swatch__token">--ink-200</div><div class="swatch__hex">#1A1614</div><div class="swatch__meta">BG dark elevated · texto on-secondary</div></div></div>
+    <div class="swatch" data-hex="#14110F"><div class="swatch__chip" style="background:#14110F;"><span class="copy-hint">copiar</span></div><div class="swatch__info"><div class="swatch__name">Ink 300</div><div class="swatch__token">--ink-300</div><div class="swatch__hex">#14110F</div><div class="swatch__meta">Sunken dark</div></div></div>
+    <div class="swatch" data-hex="#0E0B0A"><div class="swatch__chip" style="background:#0E0B0A;"><span class="copy-hint">copiar</span></div><div class="swatch__info"><div class="swatch__name">Ink 400</div><div class="swatch__token">--ink-400</div><div class="swatch__hex">#0E0B0A</div><div class="swatch__meta">BG canvas dark</div></div></div>
+    <div class="swatch" data-hex="#070605"><div class="swatch__chip" style="background:#070605;"><span class="copy-hint">copiar</span></div><div class="swatch__info"><div class="swatch__name">Ink 500</div><div class="swatch__token">--ink-500</div><div class="swatch__hex">#070605</div><div class="swatch__meta">Sunken extremo · overlay</div></div></div>
+  </div>
+
+  <h3 class="t-h4" style="margin-bottom: var(--s-3); color: var(--text-brand);">Status semânticos</h3>
+  <div class="status-grid" style="margin-bottom: var(--s-6);">
+    <div class="status-row success"><span class="indicator"></span><span class="label">Success</span><span class="hex" id="status-success">#4cd49a</span></div>
+    <div class="status-row warn"><span class="indicator"></span><span class="label">Warn</span><span class="hex" id="status-warn">#ffb858</span></div>
+    <div class="status-row danger"><span class="indicator"></span><span class="label">Danger</span><span class="hex" id="status-danger">#ff7a5c</span></div>
+    <div class="status-row info"><span class="indicator"></span><span class="label">Info</span><span class="hex">#4a8cf0</span></div>
+  </div>
+
+  <h3 class="t-h4" style="margin-bottom: var(--s-3); color: var(--text-brand);">Regras WCAG · contraste</h3>
+  <div class="dodont-grid">
+    <div class="dodont dodont--do">
+      <div class="dodont__sample" style="background: var(--brand-primary-deep);">
+        <span style="color:#fff; font-family: var(--font-body); font-size: 14px; font-weight: 600;">Próximo show</span>
+      </div>
+      <div class="dodont__label"><span class="badge">✓</span>Texto branco em <code style="font-family:var(--font-mono);color:var(--text-brand);">primary-deep #d63d15</code> · contraste ~5.04:1 (AA)</div>
+    </div>
+    <div class="dodont dodont--dont">
+      <div class="dodont__sample" style="background: var(--brand-primary);">
+        <span style="color:#fff; font-family: var(--font-body); font-size: 14px;">Próximo show</span>
+      </div>
+      <div class="dodont__label"><span class="badge">✗</span>Texto branco normal em <code style="font-family:var(--font-mono);color:var(--text-brand);">primary #f05a28</code> falha AA · só passa em ≥18px bold</div>
+    </div>
+    <div class="dodont dodont--do">
+      <div class="dodont__sample" style="background: var(--brand-secondary);">
+        <span style="color:#1A1614; font-family: var(--font-body); font-size: 14px; font-weight: 600;">Próximo show</span>
+      </div>
+      <div class="dodont__label"><span class="badge">✓</span>Texto preto em <code style="font-family:var(--font-mono);color:var(--text-brand);">secondary #fbaf3f</code> · contraste 10.7:1 (AAA)</div>
+    </div>
+    <div class="dodont dodont--dont">
+      <div class="dodont__sample" style="background: var(--brand-secondary);">
+        <span style="color:#fff; font-family: var(--font-body); font-size: 14px; font-weight: 600;">Próximo show</span>
+      </div>
+      <div class="dodont__label"><span class="badge">✗</span>Branco em amarelo secondary falha qualquer contraste · sempre preto</div>
+    </div>
+  </div>
+</section>
+
+<section id="tipografia">
+  <div class="section-header">
+    <h2>Tipografia</h2>
+    <span class="index">05 · tipografia</span>
+  </div>
+
+  <p class="t-lede" style="margin-bottom: var(--s-5); max-width: 70ch;">
+    Sistema atual em quatro papéis: <strong>Schibsted Grotesk</strong> no display (grotesca confiante, caixa-alta e baixa, pesos 400–900 para hierarquia),
+    <strong>Geist</strong> no corpo/UI, <strong>Geist Mono</strong> em código/dados e <strong>Aller-Bold</strong>
+    exclusivamente no logo. <strong>Zilla Slab</strong> fica como acento editorial opcional em peças públicas, não é mais a base do sistema.
+  </p>
+
+  <div class="card" style="margin-bottom: var(--s-5);">
+    <div class="type-spec">
+      <div class="type-row">
+        <div class="type-row__spec"><strong>Aller-Bold</strong>--font-logo<br/>700 · -0.01em<br/>EXCLUSIVO no logo</div>
+        <div class="type-row__sample t-logo">eshows</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__spec"><strong>Display 1</strong>Schibsted · 112px / 1.04<br/>800 · ls -0.02em</div>
+        <div class="type-row__sample t-display-1">Hero</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__spec"><strong>Display 2</strong>Schibsted · 80px / 1.04<br/>800 · ls -0.02em</div>
+        <div class="type-row__sample t-display-2">Section</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__spec"><strong>H1</strong>Schibsted · 56px / 1.05<br/>700 · ls -0.02em</div>
+        <div class="type-row__sample t-h1">Headline principal</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__spec"><strong>H2</strong>Schibsted · 40px / 1.05<br/>700 · ls -0.015em</div>
+        <div class="type-row__sample t-h2">Section title</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__spec"><strong>H3</strong>Schibsted · 32px / 1.08<br/>700 · ls -0.01em</div>
+        <div class="type-row__sample t-h3">Card title</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__spec"><strong>H4</strong>Geist · 24px / 1.2<br/>weight 600</div>
+        <div class="type-row__sample t-h4">Subtítulo de card</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__spec"><strong>H5</strong>Geist · 20px / 1.2<br/>weight 600</div>
+        <div class="type-row__sample t-h5">Categoria intermediária</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__spec"><strong>Lede</strong>Geist · 18px / 1.55<br/>text-secondary</div>
+        <div class="type-row__sample t-lede">Parágrafo introdutório que carrega o sumário da seção em uma frase só.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__spec"><strong>Body</strong>Geist · 16px / 1.55<br/>weight 400</div>
+        <div class="type-row__sample t-body">Corpo padrão da interface. Linha máxima 75 caracteres para preservar ritmo de leitura. Sempre Geist, limpa, neutra e na mesma família da Geist Mono.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-row__spec"><strong>Eyebrow</strong>Geist · 12px<br/>600 · ls 0.18em uppercase</div>
+        <div class="type-row__sample"><span class="t-eyebrow">Categoria de seção</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="espacamento">
+  <div class="section-header">
+    <h2>Spacing · 8pt grid</h2>
+    <span class="index">06 · ritmo</span>
+  </div>
+  <p class="t-lede" style="margin-bottom: var(--s-5); max-width: 70ch;">
+    Tudo múltiplo de 8 (com <code style="font-family:var(--font-mono);color:var(--text-brand);">--s-1: 4px</code> como única exceção fina). Nunca spacing arbitrário fora dos tokens.
+  </p>
+  <div class="card">
+    <div class="spacing-grid">
+      <div class="spacing-row"><div class="spacing-token">--s-1</div><div class="spacing-bar" style="width: 4px;"></div><div class="spacing-px">4px</div></div>
+      <div class="spacing-row"><div class="spacing-token">--s-2</div><div class="spacing-bar" style="width: 8px;"></div><div class="spacing-px">8px</div></div>
+      <div class="spacing-row"><div class="spacing-token">--s-3</div><div class="spacing-bar" style="width: 12px;"></div><div class="spacing-px">12px</div></div>
+      <div class="spacing-row"><div class="spacing-token">--s-4</div><div class="spacing-bar" style="width: 16px;"></div><div class="spacing-px">16px</div></div>
+      <div class="spacing-row"><div class="spacing-token">--s-5</div><div class="spacing-bar" style="width: 24px;"></div><div class="spacing-px">24px</div></div>
+      <div class="spacing-row"><div class="spacing-token">--s-6</div><div class="spacing-bar" style="width: 32px;"></div><div class="spacing-px">32px</div></div>
+      <div class="spacing-row"><div class="spacing-token">--s-7</div><div class="spacing-bar" style="width: 48px;"></div><div class="spacing-px">48px</div></div>
+      <div class="spacing-row"><div class="spacing-token">--s-8</div><div class="spacing-bar" style="width: 64px;"></div><div class="spacing-px">64px</div></div>
+      <div class="spacing-row"><div class="spacing-token">--s-9</div><div class="spacing-bar" style="width: 96px;"></div><div class="spacing-px">96px</div></div>
+      <div class="spacing-row"><div class="spacing-token">--s-10</div><div class="spacing-bar" style="width: 128px;"></div><div class="spacing-px">128px</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="iconografia">
+  <div class="section-header">
+    <h2>Iconografia</h2>
+    <span class="index">07 · ícones</span>
+  </div>
+
+  <p class="t-lede" style="margin-bottom: var(--s-5); max-width: 70ch;">
+    <strong>Phosphor light/thin</strong> único set. Sempre <strong>contorno fino</strong>,
+    sempre na cor <strong>laranja brand</strong> (#f05a28). Sem fill, sem 3D, sem gradiente
+    interno, sem mistura com outras bibliotecas.
+  </p>
+
+  <h3 class="t-h4" style="margin-bottom: var(--s-3); color: var(--text-brand);">Galeria · 32px laranja</h3>
+  <div class="card" style="margin-bottom: var(--s-4);">
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: var(--s-5); text-align: center;">
+      <div><i class="ph-light ph-music-notes icon-xl"></i><div style="font-size: 10px; color: var(--text-muted); margin-top: 8px; font-family: var(--font-mono);">music-notes</div></div>
+      <div><i class="ph-light ph-microphone-stage icon-xl"></i><div style="font-size: 10px; color: var(--text-muted); margin-top: 8px; font-family: var(--font-mono);">microphone-stage</div></div>
+      <div><i class="ph-light ph-chart-line-up icon-xl"></i><div style="font-size: 10px; color: var(--text-muted); margin-top: 8px; font-family: var(--font-mono);">chart-line-up</div></div>
+      <div><i class="ph-light ph-users-three icon-xl"></i><div style="font-size: 10px; color: var(--text-muted); margin-top: 8px; font-family: var(--font-mono);">users-three</div></div>
+      <div><i class="ph-light ph-calendar-blank icon-xl"></i><div style="font-size: 10px; color: var(--text-muted); margin-top: 8px; font-family: var(--font-mono);">calendar-blank</div></div>
+      <div><i class="ph-light ph-paper-plane-tilt icon-xl"></i><div style="font-size: 10px; color: var(--text-muted); margin-top: 8px; font-family: var(--font-mono);">paper-plane-tilt</div></div>
+      <div><i class="ph-light ph-sparkle icon-xl"></i><div style="font-size: 10px; color: var(--text-muted); margin-top: 8px; font-family: var(--font-mono);">sparkle</div></div>
+      <div><i class="ph-light ph-lightning icon-xl"></i><div style="font-size: 10px; color: var(--text-muted); margin-top: 8px; font-family: var(--font-mono);">lightning</div></div>
+      <div><i class="ph-light ph-star icon-xl"></i><div style="font-size: 10px; color: var(--text-muted); margin-top: 8px; font-family: var(--font-mono);">star</div></div>
+      <div><i class="ph-light ph-heart icon-xl"></i><div style="font-size: 10px; color: var(--text-muted); margin-top: 8px; font-family: var(--font-mono);">heart</div></div>
+      <div><i class="ph-light ph-bell icon-xl"></i><div style="font-size: 10px; color: var(--text-muted); margin-top: 8px; font-family: var(--font-mono);">bell</div></div>
+      <div><i class="ph-light ph-gear icon-xl"></i><div style="font-size: 10px; color: var(--text-muted); margin-top: 8px; font-family: var(--font-mono);">gear</div></div>
+      <div><i class="ph-light ph-headphones icon-xl"></i><div style="font-size: 10px; color: var(--text-muted); margin-top: 8px; font-family: var(--font-mono);">headphones</div></div>
+      <div><i class="ph-light ph-ticket icon-xl"></i><div style="font-size: 10px; color: var(--text-muted); margin-top: 8px; font-family: var(--font-mono);">ticket</div></div>
+      <div><i class="ph-light ph-map-pin icon-xl"></i><div style="font-size: 10px; color: var(--text-muted); margin-top: 8px; font-family: var(--font-mono);">map-pin</div></div>
+      <div><i class="ph-light ph-clock icon-xl"></i><div style="font-size: 10px; color: var(--text-muted); margin-top: 8px; font-family: var(--font-mono);">clock</div></div>
+    </div>
+  </div>
+
+  <h3 class="t-h4" style="margin-bottom: var(--s-3); color: var(--text-brand);">Escala · 5 tamanhos canônicos</h3>
+  <div class="card" style="margin-bottom: var(--s-4);">
+    <div style="display: flex; align-items: flex-end; gap: var(--s-6); padding: var(--s-3) 0; flex-wrap: wrap; justify-content: center;">
+      <div style="text-align: center;">
+        <i class="ph-light ph-music-notes" style="font-size: 14px;"></i>
+        <div style="font-size: 10px; color: var(--text-muted); margin-top: 6px; font-family: var(--font-mono);">14px · chip</div>
+      </div>
+      <div style="text-align: center;">
+        <i class="ph-light ph-music-notes icon-sm"></i>
+        <div style="font-size: 10px; color: var(--text-muted); margin-top: 6px; font-family: var(--font-mono);">14px · btn-sm</div>
+      </div>
+      <div style="text-align: center;">
+        <i class="ph-light ph-music-notes" style="font-size: 16px;"></i>
+        <div style="font-size: 10px; color: var(--text-muted); margin-top: 6px; font-family: var(--font-mono);">16px · btn</div>
+      </div>
+      <div style="text-align: center;">
+        <i class="ph-light ph-music-notes icon-md"></i>
+        <div style="font-size: 10px; color: var(--text-muted); margin-top: 6px; font-family: var(--font-mono);">18px · btn-lg / nav</div>
+      </div>
+      <div style="text-align: center;">
+        <i class="ph-light ph-music-notes" style="font-size: 20px;"></i>
+        <div style="font-size: 10px; color: var(--text-muted); margin-top: 6px; font-family: var(--font-mono);">20px · alert</div>
+      </div>
+      <div style="text-align: center;">
+        <i class="ph-light ph-music-notes icon-lg"></i>
+        <div style="font-size: 10px; color: var(--text-muted); margin-top: 6px; font-family: var(--font-mono);">22px · card icon</div>
+      </div>
+      <div style="text-align: center;">
+        <i class="ph-light ph-music-notes icon-xl"></i>
+        <div style="font-size: 10px; color: var(--text-muted); margin-top: 6px; font-family: var(--font-mono);">32px · hero icon</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="t-h4" style="margin-bottom: var(--s-3); color: var(--text-brand);">Overrides permitidos</h3>
+  <p style="color: var(--text-secondary); margin-bottom: var(--s-3); font-size: 14px; max-width: 70ch;">
+    Default é laranja, mas em <strong>3 contextos</strong> herda do parent automaticamente
+    (sem precisar classe), e em <strong>3 contextos semânticos</strong> usa variant explícito.
+  </p>
+  <div class="card" style="margin-bottom: var(--s-4);">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s-4);">
+      <div>
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: var(--s-3);">Herda automaticamente</div>
+        <div style="display: flex; flex-direction: column; gap: var(--s-2);">
+          <button class="btn btn--primary"><i class="ph-light ph-paper-plane-tilt icon-sm"></i>CTA primary (branco)</button>
+          <button class="btn btn--secondary"><i class="ph-light ph-star icon-sm"></i>CTA secondary (ink)</button>
+          <span class="tag tag--success"><span class="dot"></span><i class="ph-light ph-check-circle"></i>Tag (verde herda)</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: var(--s-3);">Variant explícito</div>
+        <div style="display: flex; align-items: center; gap: var(--s-4); padding: var(--s-3) 0; flex-wrap: wrap;">
+          <div style="text-align: center;">
+            <i class="ph-light ph-info icon-lg icon--muted"></i>
+            <div style="font-size: 10px; color: var(--text-muted); margin-top: 4px; font-family: var(--font-mono);">muted</div>
+          </div>
+          <div style="text-align: center;">
+            <i class="ph-light ph-check-circle icon-lg icon--success"></i>
+            <div style="font-size: 10px; color: var(--text-muted); margin-top: 4px; font-family: var(--font-mono);">success</div>
+          </div>
+          <div style="text-align: center;">
+            <i class="ph-light ph-warning icon-lg icon--warn"></i>
+            <div style="font-size: 10px; color: var(--text-muted); margin-top: 4px; font-family: var(--font-mono);">warn</div>
+          </div>
+          <div style="text-align: center;">
+            <i class="ph-light ph-x-circle icon-lg icon--danger"></i>
+            <div style="font-size: 10px; color: var(--text-muted); margin-top: 4px; font-family: var(--font-mono);">danger</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="t-h4" style="margin-top: var(--s-7); margin-bottom: var(--s-3); color: var(--text-brand);">Anti-patterns · rejeitar</h3>
+  <div class="dodont-grid">
+    <div class="dodont dodont--do">
+      <div class="dodont__sample" style="background: var(--bg-elevated); gap: var(--s-5);">
+        <i class="ph-light ph-music-notes" style="font-size: 48px;"></i>
+        <i class="ph-light ph-microphone-stage" style="font-size: 48px;"></i>
+        <i class="ph-light ph-chart-line-up" style="font-size: 48px;"></i>
+      </div>
+      <div class="dodont__label"><span class="badge">✓</span>Phosphor light · contorno fino · laranja brand · stroke uniforme.</div>
+    </div>
+    <div class="dodont dodont--dont">
+      <div class="dodont__sample" style="background: var(--bg-elevated); gap: var(--s-5);">
+        <i class="ph-fill ph-music-notes" style="font-size: 48px; color: var(--text-primary);"></i>
+        <i class="ph-bold ph-microphone-stage" style="font-size: 48px; color: var(--text-primary);"></i>
+        <i class="ph-duotone ph-chart-line-up" style="font-size: 48px; color: var(--text-primary);"></i>
+      </div>
+      <div class="dodont__label"><span class="badge">✗</span>Filled, bold, duotone: pesa demais, perde elegância da marca.</div>
+    </div>
+    <div class="dodont dodont--do">
+      <div class="dodont__sample" style="background: var(--bg-elevated); gap: var(--s-5);">
+        <i class="ph-light ph-music-notes" style="font-size: 48px;"></i>
+        <i class="ph-light ph-headphones" style="font-size: 48px;"></i>
+        <i class="ph-light ph-ticket" style="font-size: 48px;"></i>
+      </div>
+      <div class="dodont__label"><span class="badge">✓</span>Família única · 3 ícones do mesmo set Phosphor light · pesos coerentes.</div>
+    </div>
+    <div class="dodont dodont--dont">
+      <div class="dodont__sample" style="background: var(--bg-elevated); gap: var(--s-5); font-size: 48px;">
+        <span style="color: var(--text-primary);">♪</span>
+        <span style="font-family: var(--font-display); color: var(--text-primary);">★</span>
+        <span style="color: var(--text-primary);">🎵</span>
+      </div>
+      <div class="dodont__label"><span class="badge">✗</span>Misturar emoji, dingbats e ícones de bibliotecas diferentes. Nunca.</div>
+    </div>
+  </div>
+
+  <h3 class="t-h4" style="margin-top: var(--s-7); margin-bottom: var(--s-3); color: var(--text-brand);">Regras canônicas</h3>
+  <ul class="rule-list" style="list-style: none; padding: 0; display: grid; gap: var(--s-2);">
+    <li style="padding: var(--s-3); background: var(--surface-glass); border: 1px solid var(--border-hairline); border-radius: var(--r-sm); font-size: 14px;">
+      <strong style="color: var(--text-brand);">Phosphor light é o único set.</strong> Heroicons, Material, Tabler, Lucide, emoji: proibidos em UI client-facing.
+    </li>
+    <li style="padding: var(--s-3); background: var(--surface-glass); border: 1px solid var(--border-hairline); border-radius: var(--r-sm); font-size: 14px;">
+      <strong style="color: var(--text-brand);">Laranja brand é a cor default.</strong> <code style="font-family: var(--font-mono); color: var(--text-brand); font-size: 12px;">var(--brand-primary)</code> aplicado globalmente via CSS: qualquer <code style="font-family: var(--font-mono);">.ph-light</code> sai laranja sem precisar classe.
+    </li>
+    <li style="padding: var(--s-3); background: var(--surface-glass); border: 1px solid var(--border-hairline); border-radius: var(--r-sm); font-size: 14px;">
+      <strong style="color: var(--text-brand);">Contorno fino, sempre.</strong> Weight <code style="font-family: var(--font-mono);">light</code> é o padrão. <code style="font-family: var(--font-mono);">thin</code> só em ícones grandes (≥32px) onde contorno light pareceria denso.
+    </li>
+    <li style="padding: var(--s-3); background: var(--surface-glass); border: 1px solid var(--border-hairline); border-radius: var(--r-sm); font-size: 14px;">
+      <strong style="color: var(--text-brand);">5 tamanhos canônicos:</strong> 14 · 16 · 18 · 22 · 32 px. Use as classes <code style="font-family: var(--font-mono);">.icon-sm/.icon-md/.icon-lg/.icon-xl</code>.
+    </li>
+    <li style="padding: var(--s-3); background: var(--surface-glass); border: 1px solid var(--border-hairline); border-radius: var(--r-sm); font-size: 14px;">
+      <strong style="color: var(--text-brand);">Em CTA primary/secondary e tags:</strong> ícone <strong>herda automaticamente</strong> a cor do parent (regra CSS implementada). Não precisa add classe.
+    </li>
+    <li style="padding: var(--s-3); background: var(--surface-glass); border: 1px solid var(--border-hairline); border-radius: var(--r-sm); font-size: 14px;">
+      <strong style="color: var(--text-brand);">Status semântico precisa variant explícito:</strong> <code style="font-family: var(--font-mono);">.icon--success/.icon--warn/.icon--danger/.icon--muted</code>.
+    </li>
+    <li style="padding: var(--s-3); background: var(--surface-glass); border: 1px solid var(--border-hairline); border-radius: var(--r-sm); font-size: 14px;">
+      <strong style="color: var(--text-brand);">Acessibilidade:</strong> ícone sem texto adjacente <strong>obriga <code style="font-family: var(--font-mono);">aria-label</code></strong>. Sem isso, screen reader não lê.
+    </li>
+  </ul>
+</section>
+
+<section id="glass">
+  <div class="section-header">
+    <h2>Glass · vidro fumê</h2>
+    <span class="index">08 · superfície</span>
+  </div>
+  <p class="t-lede" style="margin-bottom: var(--s-5); max-width: 70ch;">
+    Blur leve mas presente: <strong>22px dark / 18px light</strong>. Inner highlight no topo + hairline luminoso 1px.
+    Nunca pesado. Nunca glass-sobre-glass.
+  </p>
+
+  <div class="logo-grid">
+    <div class="card">
+      <h4 class="t-h5" style="margin-bottom: var(--s-2);">Surface base</h4>
+      <p style="color: var(--text-muted); font-size: 13px; margin-bottom: var(--s-3); font-family: var(--font-mono);">--surface-glass · blur 22/18</p>
+      <p style="color: var(--text-secondary); font-size: 14px;">Cards, navs, panels. Opacidade baixa, gradient highlight superior, blur médio. A camada padrão de superfície elevada.</p>
+    </div>
+    <div class="card" style="background: linear-gradient(180deg, var(--glass-highlight) 0%, transparent 38%), var(--surface-glass-strong);">
+      <h4 class="t-h5" style="margin-bottom: var(--s-2);">Surface strong</h4>
+      <p style="color: var(--text-muted); font-size: 13px; margin-bottom: var(--s-3); font-family: var(--font-mono);">--surface-glass-strong</p>
+      <p style="color: var(--text-secondary); font-size: 14px;">Modais (sob overlay), table headers, tags e itens em hover destacado. Opacidade um pouco maior, ainda leitoso.</p>
+    </div>
+    <div class="card" style="background: linear-gradient(180deg, var(--glass-highlight) 0%, transparent 38%), var(--surface-active);">
+      <h4 class="t-h5" style="margin-bottom: var(--s-2);">Surface active</h4>
+      <p style="color: var(--text-muted); font-size: 13px; margin-bottom: var(--s-3); font-family: var(--font-mono);">--surface-active</p>
+      <p style="color: var(--text-secondary); font-size: 14px;">Tab ativo, sidenav item ativo neutro. Quase opaco: chama atenção sem virar solid card.</p>
+    </div>
+  </div>
+
+  <h3 class="t-h4" style="margin-top: var(--s-7); margin-bottom: var(--s-3); color: var(--text-brand);">Anti-patterns</h3>
+  <div class="dodont-grid">
+    <div class="dodont dodont--dont"><div class="dodont__sample" style="background: rgba(245,239,229,0.40); backdrop-filter: blur(35px);"><span style="color: var(--text-primary); font-weight: 600;">Blur ≥ 30px</span></div><div class="dodont__label"><span class="badge">✗</span>Blur excessivo vira leitoso, perde o fundo de referência.</div></div>
+    <div class="dodont dodont--dont"><div class="dodont__sample" style="background: rgba(245,239,229,0.25);"><span style="color: var(--text-primary); font-weight: 600;">Opacity 0.25</span></div><div class="dodont__label"><span class="badge">✗</span>Opacity dark ≥ 0.20 deixa de ser glass, vira solid.</div></div>
+  </div>
+</section>
+
+<!-- ===================== CARDS LAB ===================== -->
+<style>
+/* Cards Lab · vidro vivo · spotlight coeso + tilt + sheen + reveal (herda tokens do kit) */
+#cards-lab .lab-grid { display: grid; gap: var(--s-5); perspective: 1200px; }
+#cards-lab .lab-grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+#cards-lab .lab-grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+#cards-lab .lab-card {
+  position: relative; border-radius: var(--card-radius); padding: var(--s-6); isolation: isolate;
+  background: var(--card-sheen-top), var(--card-bg-tint);
+  -webkit-backdrop-filter: blur(var(--card-blur)) saturate(var(--card-saturate)) brightness(var(--card-brightness));
+  backdrop-filter: blur(var(--card-blur)) saturate(var(--card-saturate)) brightness(var(--card-brightness));
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--card-shadow-ambient), var(--card-inner-top), var(--card-inner-bottom);
+  transform: translateY(0) rotateX(var(--rx, 0)) rotateY(var(--ry, 0));
+  transform-style: preserve-3d;
+  transition: transform var(--d-3) var(--ease-out), box-shadow var(--d-3) var(--ease-out), border-color var(--d-3) var(--ease-out);
+}
+#cards-lab .lab-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 3;
+  background: var(--card-rim-top);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; opacity: .9;
+}
+#cards-lab .lab-card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 1; pointer-events: none;
+  opacity: var(--card-noise-opacity); mix-blend-mode: overlay; background-image: var(--grain-svg); background-size: 150px 150px;
+}
+#cards-lab .lab-card__body { position: relative; z-index: 2; transform: translateZ(40px); }
+#cards-lab .lab-card:hover { box-shadow: var(--card-shadow-hover), var(--card-halo-brand-hover), var(--card-inner-top), var(--card-inner-bottom); border-color: var(--border-medium); }
+#cards-lab .lab-card:hover { transform: translateY(-4px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0)); }
+
+#cards-lab .lab-card__spot {
+  position: absolute; inset: 0; border-radius: inherit; z-index: 0; pointer-events: none;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), var(--card-spot-color), transparent 42%);
+  opacity: 0; transition: opacity var(--d-3) var(--ease-out);
+}
+#cards-lab .lab-card__edge {
+  position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: 4; pointer-events: none;
+  background: radial-gradient(220px circle at var(--x, 50%) var(--y, 50%), var(--spot-edge), transparent 45%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+  opacity: 0; transition: opacity var(--d-3) var(--ease-out);
+}
+#cards-lab [data-spotlight]:hover .lab-card__spot { opacity: .42; }
+#cards-lab [data-spotlight]:hover .lab-card__edge { opacity: .5; }
+
+#cards-lab .lab-card__sheen {
+  position: absolute; inset: 0; border-radius: inherit; z-index: 2; pointer-events: none;
+  background: var(--sheen-sweep); background-size: 240% 100%; background-position: 160% 0; opacity: 0;
+}
+#cards-lab .lab-card:hover .lab-card__sheen { animation: labSheen 0.68s var(--ease-out) forwards; }
+@keyframes labSheen { 0% { background-position: 160% 0; opacity: 0; } 25% { opacity: .9; } 100% { background-position: -60% 0; opacity: 0; } }
+
+#cards-lab [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 0.68s var(--ease-out), transform 0.68s var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
+#cards-lab [data-reveal].in { opacity: 1; transform: none; }
+
+#cards-lab .lab-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted); margin-bottom: var(--s-3); display: flex; align-items: center; gap: 8px; }
+#cards-lab .lab-kicker .d { width: 7px; height: 7px; border-radius: 50%; background: var(--brand-primary); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-primary) 22%, transparent); }
+#cards-lab .lab-card h4 { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -.01em; margin-bottom: var(--s-2); }
+#cards-lab .lab-card p { color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
+#cards-lab .lab-metric { font-family: var(--font-display); font-weight: 800; font-size: clamp(34px, 5vw, 48px); letter-spacing: -.03em; line-height: 1; color: var(--text-primary); margin: var(--s-2) 0; }
+#cards-lab .lab-metric small { display: block; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .06em; color: var(--text-muted); margin-top: 6px; }
+#cards-lab .lab-note { margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--border-hairline); font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+#cards-lab .lab-note b { color: var(--text-brand); font-weight: 500; }
+#cards-lab .lab-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: var(--s-4); }
+#cards-lab .lab-tag { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); border: 1px solid var(--border-hairline); border-radius: var(--r-pill); padding: 4px 10px; }
+
+@media (hover: none) { #cards-lab .lab-card__spot, #cards-lab .lab-card__edge, #cards-lab .lab-card__sheen { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .orb { animation: none !important; }
+  #cards-lab [data-reveal] { opacity: 1 !important; transform: none !important; }
+  #cards-lab .lab-card { transform: none !important; }
+}
+</style>
+<noscript><style>/* Sem JS: revela os cards de uma vez (sem animacao de entrada) */
+#cards-lab [data-reveal] { opacity: 1 !important; transform: none !important; }
+</style></noscript>
+
+<section id="cards-lab">
+  <div class="section-header">
+    <h2>Cards · vidro vivo</h2>
+    <span class="index">09 · vidro vivo</span>
+  </div>
+  <p class="t-lede" style="margin-bottom: var(--s-5); max-width: 72ch;">
+    A evolução do card glass: a mesma luz do fundo, agora com o cursor acendendo a grade.
+    Spotlight coeso, tilt sutil e entrada no scroll, sempre dentro de <code>prefers-reduced-motion</code> e sem marcação de troca de cor.
+  </p>
+
+  <div class="lab-grid cols-3" data-spotlight>
+    <article class="lab-card" data-reveal style="--i:0">
+      <span class="lab-card__spot"></span><span class="lab-card__edge"></span><span class="lab-card__sheen"></span>
+      <div class="lab-card__body">
+        <p class="lab-kicker"><span class="d"></span>Curadoria</p>
+        <h4>Artistas validados</h4>
+        <div class="lab-metric">2.400<small>no catálogo ativo</small></div>
+        <p>Perfis com histórico, mídia e cachê transparente. A grade inteira reage a uma só luz.</p>
+        <div class="lab-tags"><span class="lab-tag">glass v0.5</span><span class="lab-tag">spotlight</span></div>
+      </div>
+    </article>
+    <article class="lab-card" data-reveal style="--i:1">
+      <span class="lab-card__spot"></span><span class="lab-card__edge"></span><span class="lab-card__sheen"></span>
+      <div class="lab-card__body">
+        <p class="lab-kicker"><span class="d"></span>Operação</p>
+        <h4>Agenda em tempo real</h4>
+        <div class="lab-metric">98%<small>confirmações no prazo</small></div>
+        <p>Status sincronizado entre produtor, casa e artista. A borda acende perto do cursor.</p>
+        <div class="lab-tags"><span class="lab-tag">edge glow</span><span class="lab-tag">reveal</span></div>
+      </div>
+    </article>
+    <article class="lab-card" data-reveal style="--i:2">
+      <span class="lab-card__spot"></span><span class="lab-card__edge"></span><span class="lab-card__sheen"></span>
+      <div class="lab-card__body">
+        <p class="lab-kicker"><span class="d"></span>Financeiro</p>
+        <h4>Cachê garantido</h4>
+        <div class="lab-metric">D+1<small>repasse após o show</small></div>
+        <p>Pagamento em custódia, liberado automaticamente. Hover dá um lift suave de 4px.</p>
+        <div class="lab-tags"><span class="lab-tag">hover lift</span><span class="lab-tag">halo</span></div>
+      </div>
+    </article>
+  </div>
+
+  <h3 class="t-h4" style="margin-top: var(--s-7); margin-bottom: var(--s-3); color: var(--text-brand);">Técnicas, uma a uma</h3>
+  <div class="lab-grid cols-2" data-spotlight>
+    <article class="lab-card" data-reveal style="--i:0">
+      <span class="lab-card__spot"></span><span class="lab-card__edge"></span><span class="lab-card__sheen"></span>
+      <div class="lab-card__body">
+        <p class="lab-kicker"><span class="d"></span>Técnica 01</p>
+        <h4>Spotlight coeso</h4>
+        <p>Um gradiente radial controlado por <code>--x / --y</code> segue o cursor. Aplicado na grade inteira, os cards acendem como se houvesse uma só fonte de luz, em vez de cada um trocar de cor isolado.</p>
+        <p class="lab-note"><b>Como:</b> pointermove → CSS vars por card · superfície + borda mascarada.</p>
+      </div>
+    </article>
+    <article class="lab-card is-tilt" data-reveal style="--i:1">
+      <span class="lab-card__spot"></span><span class="lab-card__edge"></span><span class="lab-card__sheen"></span>
+      <div class="lab-card__body">
+        <p class="lab-kicker"><span class="d"></span>Técnica 02</p>
+        <h4>Tilt 3D sutil</h4>
+        <p>Inclinação de ~6° seguindo o ponteiro, com o conteúdo em <code>translateZ</code> pra dar profundidade real. Premium sem enjoar. Passe o mouse devagar aqui.</p>
+        <p class="lab-note"><b>Como:</b> rotateX/rotateY por card · <b>preserve-3d</b> + perspective na grade.</p>
+      </div>
+    </article>
+    <article class="lab-card" data-reveal style="--i:2">
+      <span class="lab-card__spot"></span><span class="lab-card__edge"></span><span class="lab-card__sheen"></span>
+      <div class="lab-card__body">
+        <p class="lab-kicker"><span class="d"></span>Técnica 03</p>
+        <h4>Sheen deslizante</h4>
+        <p>Um reflexo diagonal percorre a superfície uma vez ao entrar o hover: o vidro "pega luz". Rápido (680ms) e discreto, nunca em loop.</p>
+        <p class="lab-note"><b>Como:</b> faixa em <b>background-position</b> animada · dispara no <code>:hover</code>.</p>
+      </div>
+    </article>
+    <article class="lab-card" data-reveal style="--i:3">
+      <span class="lab-card__spot"></span><span class="lab-card__edge"></span><span class="lab-card__sheen"></span>
+      <div class="lab-card__body">
+        <p class="lab-kicker"><span class="d"></span>Técnica 04</p>
+        <h4>Entrada no scroll</h4>
+        <p>Cada card surge com <code>opacity</code> + leve subida, em cascata. Só transform/opacity (GPU), com <code>IntersectionObserver</code>. Recarregue e role pra ver de novo.</p>
+        <p class="lab-note"><b>Como:</b> IO adiciona <code>.in</code> · stagger via <code>--i</code> · respeita reduced-motion.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="componentes">
+  <div class="section-header">
+    <h2>Componentes</h2>
+    <span class="index">10 · UI</span>
+  </div>
+
+  <p class="t-lede" style="margin-bottom: var(--s-5); max-width: 70ch;">
+    Hierarquia de botões obrigatória. Estados ativos via <strong>tint + rail/indicator</strong>, nunca borda sólida ≥2px. Anti-brilho: shadow externa colorida proibida.
+  </p>
+
+  <h3 class="t-h4" style="margin-bottom: var(--s-3); color: var(--text-brand);">Botões</h3>
+  <div class="card" style="margin-bottom: var(--s-6);">
+    <div class="button-grid">
+      <button class="btn btn--primary-bold"><i class="ph-light ph-paper-plane-tilt"></i>Enviar resposta</button>
+      <button class="btn btn--primary"><i class="ph-light ph-arrow-right"></i>Próxima</button>
+      <button class="btn btn--secondary"><i class="ph-light ph-star"></i>Destacar</button>
+      <button class="btn btn--soft"><i class="ph-light ph-check"></i>Selecionado</button>
+      <button class="btn btn--outline"><i class="ph-light ph-eye"></i>Visualizar</button>
+      <button class="btn btn--ghost"><i class="ph-light ph-dots-three"></i>Mais opções</button>
+    </div>
+  </div>
+
+  <h3 class="t-h4" style="margin-bottom: var(--s-3); color: var(--text-brand);">Tags · sistema premium v0.5</h3>
+  <p style="color: var(--text-secondary); margin-bottom: var(--s-3); font-size: 14px; max-width: 70ch;">
+    Outline stroke matching cor + dot com glow sutil + hover lift. 7 variants semânticos × 3 tamanhos × variants estruturais (counter, removable, metric).
+  </p>
+  <div class="card" style="margin-bottom: var(--s-4);">
+    <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: var(--s-3);">Semânticos · default size</div>
+    <div class="button-grid">
+      <span class="tag"><span class="dot"></span>NPS</span>
+      <span class="tag tag--neutral"><span class="dot"></span>Rascunho</span>
+      <span class="tag tag--secondary"><span class="dot"></span>Em revisão</span>
+      <span class="tag tag--success"><span class="dot"></span>Publicada</span>
+      <span class="tag tag--warn"><span class="dot"></span>Atenção</span>
+      <span class="tag tag--danger"><span class="dot"></span>Inativa</span>
+      <span class="tag tag--info"><span class="dot"></span>Beta</span>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom: var(--s-4);">
+    <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: var(--s-3);">Tamanhos</div>
+    <div class="button-grid">
+      <span class="tag tag--sm"><span class="dot"></span>small · 11px</span>
+      <span class="tag"><span class="dot"></span>default · 12px</span>
+      <span class="tag tag--lg"><span class="dot"></span>large · 13px</span>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom: var(--s-4);">
+    <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: var(--s-3);">Counter · contagem inline</div>
+    <div class="button-grid">
+      <span class="tag tag--counter">
+        <span class="dot"></span>Comentários <span class="count">12</span>
+      </span>
+      <span class="tag tag--counter tag--success">
+        <span class="dot"></span>Resolvidos <span class="count">8</span>
+      </span>
+      <span class="tag tag--counter tag--warn">
+        <span class="dot"></span>Pendentes <span class="count">3</span>
+      </span>
+      <span class="tag tag--counter tag--danger">
+        <span class="dot"></span>Erros <span class="count">99+</span>
+      </span>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom: var(--s-4);">
+    <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: var(--s-3);">Removable · chip de filtro</div>
+    <div class="button-grid">
+      <span class="tag tag--removable"><span class="dot"></span>Tipo · NPS <button class="remove" aria-label="Remover">×</button></span>
+      <span class="tag tag--removable tag--secondary"><span class="dot"></span>Período · 90d <button class="remove" aria-label="Remover">×</button></span>
+      <span class="tag tag--removable tag--info"><span class="dot"></span>Audience · Contratantes <button class="remove" aria-label="Remover">×</button></span>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom: var(--s-6);">
+    <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: var(--s-3);">Metric · KPI delta inline</div>
+    <div class="button-grid">
+      <span class="tag tag--metric up">NPS <span class="delta">+8</span></span>
+      <span class="tag tag--metric up">CSAT <span class="delta">+0.2</span></span>
+      <span class="tag tag--metric down">Churn <span class="delta">−1.4%</span></span>
+      <span class="tag tag--metric up">Promotores <span class="delta">+5pts</span></span>
+    </div>
+  </div>
+
+  <h3 class="t-h4" style="margin-bottom: var(--s-3); color: var(--text-brand);">Mockup de aplicação · dashboard</h3>
+  <div class="card mockup" style="padding: 0; --font-body: var(--font-brand-body);">
+    <div class="mockup__chrome">
+      <span class="mockup__dot"></span><span class="mockup__dot"></span><span class="mockup__dot"></span>
+      <span style="margin-left: var(--s-3);">pesquisas.eshows.com.br / dashboard / nps-q2-2026</span>
+    </div>
+    <div class="mockup__body">
+      <div class="mockup__hero">
+        <span class="t-eyebrow" style="margin-bottom: var(--s-2); display: inline-flex;">Resultado consolidado</span>
+        <h3>NPS Q2 2026 · contratantes</h3>
+        <p>342 respostas · janela rolling 90 dias · IA pipeline completo</p>
+      </div>
+      <div class="mockup__row">
+        <div class="mockup__kpi">
+          <div class="label">NPS Score</div>
+          <div class="value">+47</div>
+          <div class="trend"><i class="ph-light ph-trend-up"></i>+8 vs Q1</div>
+          <div class="spark">
+            <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+              <path d="M0,22 L12,20 L24,18 L36,15 L48,17 L60,12 L72,10 L84,8 L100,5"
+                stroke="var(--brand-primary)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="mockup__kpi">
+          <div class="label">Promotores</div>
+          <div class="value">62%</div>
+          <div class="trend"><i class="ph-light ph-trend-up"></i>+5 pts</div>
+          <div class="spark">
+            <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+              <path d="M0,20 L14,18 L28,19 L42,14 L56,15 L70,11 L84,9 L100,6"
+                stroke="var(--brand-primary)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="mockup__kpi">
+          <div class="label">CSAT</div>
+          <div class="value">4.6</div>
+          <div class="trend"><i class="ph-light ph-trend-up"></i>+0.2</div>
+          <div class="spark">
+            <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+              <path d="M0,17 L14,16 L28,18 L42,12 L56,14 L70,10 L84,8 L100,7"
+                stroke="var(--brand-primary)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart premium · gradient area + Y-axis hidden + dashed guides + tooltip + marker -->
+      <div class="mockup__chart">
+        <svg viewBox="0 0 600 180" preserveAspectRatio="none" style="overflow: visible;">
+          <defs>
+            <!-- Gradient area: brand-primary 50% → 0% -->
+            <linearGradient id="chart-area-gradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f05a28" stop-opacity="0.40"/>
+              <stop offset="60%" stop-color="#f05a28" stop-opacity="0.10"/>
+              <stop offset="100%" stop-color="#f05a28" stop-opacity="0"/>
+            </linearGradient>
+            <!-- Glow para marker dot -->
+            <filter id="marker-glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+              <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- 4 horizontal guides dashed sutis -->
+          <g stroke="currentColor" stroke-width="0.5" stroke-dasharray="3 4" opacity="0.18" style="color: var(--text-muted);">
+            <line x1="0" y1="30" x2="600" y2="30"/>
+            <line x1="0" y1="70" x2="600" y2="70"/>
+            <line x1="0" y1="110" x2="600" y2="110"/>
+            <line x1="0" y1="150" x2="600" y2="150"/>
+          </g>
+
+          <!-- Area fill com gradient (smooth curve via Bezier) -->
+          <path
+            d="M0,130 C30,125 60,115 90,108 C120,100 150,92 180,75 C210,60 240,72 270,55 C300,42 330,52 360,38 C390,28 420,42 450,28 C480,18 510,30 540,20 C570,12 585,16 600,10 L600,180 L0,180 Z"
+            fill="url(#chart-area-gradient)"/>
+
+          <!-- Line stroke 2px brand-primary smooth bezier -->
+          <path
+            d="M0,130 C30,125 60,115 90,108 C120,100 150,92 180,75 C210,60 240,72 270,55 C300,42 330,52 360,38 C390,28 420,42 450,28 C480,18 510,30 540,20 C570,12 585,16 600,10"
+            stroke="#f05a28" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Marker dot no ponto "ativo" (hover state mockado) com glow -->
+          <g transform="translate(360, 38)">
+            <circle r="10" fill="#f05a28" opacity="0.15"/>
+            <circle r="5" fill="#f05a28" filter="url(#marker-glow)"/>
+            <circle r="3" fill="var(--bg-canvas)"/>
+            <circle r="2" fill="#f05a28"/>
+          </g>
+
+          <!-- Vertical hover line -->
+          <line x1="360" y1="0" x2="360" y2="180"
+            stroke="#f05a28" stroke-width="1" stroke-dasharray="2 3" opacity="0.32"/>
+        </svg>
+
+        <!-- X-axis labels mono muted -->
+        <div style="position: absolute; bottom: 4px; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 var(--s-5); font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; pointer-events: none;">
+          <span>mar</span><span>abr</span><span>mai</span><span>jun</span><span>jul</span><span>ago</span><span>set</span><span>out</span><span>nov</span><span>dez</span>
+        </div>
+
+        <!-- Tooltip flutuante mockado no marker ativo -->
+        <div class="chart-tooltip">
+          <div class="t-date">15 jun 2026</div>
+          <div class="t-value">+38</div>
+        </div>
+      </div>
+
+      <!-- Tags reformuladas com variants v0.5 -->
+      <div style="display: flex; gap: var(--s-2); margin-top: var(--s-4); flex-wrap: wrap; align-items: center;">
+        <span class="tag"><span class="dot"></span>NPS</span>
+        <span class="tag tag--counter">
+          <span class="dot"></span>Tema · atendimento <span class="count">26</span>
+        </span>
+        <span class="tag tag--success"><span class="dot"></span>Sentimento positivo</span>
+        <span class="tag tag--neutral tag--sm"><span class="dot"></span>rolling 90d</span>
+        <span class="tag tag--metric up">NPS <span class="delta">+8</span></span>
+        <span class="tag tag--metric up">CSAT <span class="delta">+0.2</span></span>
+        <span class="tag tag--info tag--removable"><span class="dot"></span>Filtro · Brasil <button class="remove" aria-label="Remover filtro">×</button></span>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="t-h4" style="margin-top: var(--s-7); margin-bottom: var(--s-3); color: var(--text-brand);">Motion · timing</h3>
+  <p style="color: var(--text-secondary); margin-bottom: var(--s-3); font-size: 14px;">Passe o mouse para ver o timing rodando.</p>
+  <div class="motion-grid">
+    <div class="card motion-card d1">
+      <h4>--d-1 · 120ms</h4>
+      <p>Micro: hover, cor.</p>
+      <div class="motion-demo"></div>
+    </div>
+    <div class="card motion-card d2">
+      <h4>--d-2 · 220ms</h4>
+      <p>Small: bg shift, transform.</p>
+      <div class="motion-demo"></div>
+    </div>
+    <div class="card motion-card d3">
+      <h4>--d-3 · 360ms</h4>
+      <p>Medium: theme switch, card hover.</p>
+      <div class="motion-demo"></div>
+    </div>
+  </div>
+
+  <h3 class="t-h4" style="margin-top: var(--s-7); margin-bottom: var(--s-3); color: var(--text-brand);">Show energy · linguagem de movimento</h3>
+  <p style="color: var(--text-secondary); margin-bottom: var(--s-4); font-size: 14px; max-width: 70ch;">
+    Padrões que carregam a energia de show ao vivo na UI. Reservados para <strong>contextos
+    específicos</strong>, não decorar. Pulse só em dado ao vivo; equalizer só em "tocando agora"
+    ou loading de áudio; wave só em hero/separator/loading state.
+  </p>
+
+  <div class="motion-grid" style="margin-bottom: var(--s-5);">
+    <div class="card motion-card">
+      <h4>Pulse · live data</h4>
+      <p>Dot que pulsa quando dados estão chegando em tempo real (nova resposta, status, contagem).</p>
+      <span class="pulse-demo"><span class="pulse-dot"></span>ao vivo · 12 respostas</span>
+    </div>
+    <div class="card motion-card">
+      <h4>Equalizer · audio</h4>
+      <p>Barras animadas para indicar áudio tocando, processamento de IA, transcrição em curso.</p>
+      <div style="display: flex; align-items: center; gap: var(--s-3);">
+        <span class="equalizer"><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span style="font-size: 12px; color: var(--text-secondary);">processando insights...</span>
+      </div>
+    </div>
+    <div class="card motion-card">
+      <h4>Stage transition</h4>
+      <p>Slide horizontal de 24px em 360ms · cubic-bezier(0.32, 0.72, 0.18, 1) entre perguntas de pesquisa. Token <code style="font-family:var(--font-mono); color:var(--text-brand); font-size: 11px;">--ease-survey</code>.</p>
+      <div style="height: 32px; background: var(--surface-glass); border-radius: var(--r-sm); position: relative; overflow: hidden; margin-top: var(--s-2);">
+        <div style="position: absolute; inset: 4px; width: calc(33% - 4px); border-radius: var(--r-xs); background: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary)); animation: stage-slide 2.4s cubic-bezier(0.32, 0.72, 0.18, 1) infinite;"></div>
+      </div>
+    </div>
+  </div>
+  <style>@keyframes stage-slide { 0%, 30% { transform: translateX(0); } 50%, 80% { transform: translateX(200%); } 100% { transform: translateX(0); } }</style>
+
+  <h3 class="t-h4" style="margin-bottom: var(--s-3); color: var(--text-brand);">Pattern decorativo · waveform secundário</h3>
+  <p style="color: var(--text-secondary); margin-bottom: var(--s-4); font-size: 14px; max-width: 70ch;">
+    Pattern de onda de áudio low-opacity. Pode aparecer em <strong>hero blank, divisor de seção,
+    watermark de capa de slide</strong>. Nunca como fundo de bloco de texto (compete com leitura) e
+    nunca em primary puro (vira ruído). Sempre opacidade ≤ 0.18.
+  </p>
+  <div class="wave-pattern" style="margin-bottom: var(--s-3);">
+    <svg viewBox="0 0 800 120" preserveAspectRatio="none">
+      <g fill="var(--brand-primary)" opacity="0.18">
+        <rect x="0"   y="50" width="3" height="20"/>
+        <rect x="10"  y="40" width="3" height="40"/>
+        <rect x="20"  y="30" width="3" height="60"/>
+        <rect x="30"  y="20" width="3" height="80"/>
+        <rect x="40"  y="35" width="3" height="50"/>
+        <rect x="50"  y="50" width="3" height="20"/>
+        <rect x="60"  y="25" width="3" height="70"/>
+        <rect x="70"  y="15" width="3" height="90"/>
+        <rect x="80"  y="32" width="3" height="56"/>
+        <rect x="90"  y="48" width="3" height="24"/>
+        <rect x="100" y="38" width="3" height="44"/>
+        <rect x="110" y="28" width="3" height="64"/>
+        <rect x="120" y="42" width="3" height="36"/>
+        <rect x="130" y="22" width="3" height="76"/>
+        <rect x="140" y="10" width="3" height="100"/>
+        <rect x="150" y="30" width="3" height="60"/>
+        <rect x="160" y="45" width="3" height="30"/>
+        <rect x="170" y="36" width="3" height="48"/>
+        <rect x="180" y="28" width="3" height="64"/>
+        <rect x="190" y="18" width="3" height="84"/>
+        <rect x="200" y="38" width="3" height="44"/>
+        <rect x="210" y="50" width="3" height="20"/>
+        <rect x="220" y="32" width="3" height="56"/>
+        <rect x="230" y="20" width="3" height="80"/>
+        <rect x="240" y="14" width="3" height="92"/>
+        <rect x="250" y="34" width="3" height="52"/>
+        <rect x="260" y="48" width="3" height="24"/>
+        <rect x="270" y="40" width="3" height="40"/>
+        <rect x="280" y="26" width="3" height="68"/>
+        <rect x="290" y="16" width="3" height="88"/>
+        <rect x="300" y="30" width="3" height="60"/>
+        <rect x="310" y="44" width="3" height="32"/>
+        <rect x="320" y="50" width="3" height="20"/>
+        <rect x="330" y="34" width="3" height="52"/>
+        <rect x="340" y="24" width="3" height="72"/>
+        <rect x="350" y="12" width="3" height="96"/>
+        <rect x="360" y="30" width="3" height="60"/>
+        <rect x="370" y="46" width="3" height="28"/>
+        <rect x="380" y="38" width="3" height="44"/>
+        <rect x="390" y="28" width="3" height="64"/>
+        <rect x="400" y="18" width="3" height="84"/>
+        <rect x="410" y="32" width="3" height="56"/>
+        <rect x="420" y="44" width="3" height="32"/>
+        <rect x="430" y="36" width="3" height="48"/>
+        <rect x="440" y="22" width="3" height="76"/>
+        <rect x="450" y="14" width="3" height="92"/>
+        <rect x="460" y="34" width="3" height="52"/>
+        <rect x="470" y="48" width="3" height="24"/>
+        <rect x="480" y="40" width="3" height="40"/>
+        <rect x="490" y="26" width="3" height="68"/>
+        <rect x="500" y="20" width="3" height="80"/>
+        <rect x="510" y="38" width="3" height="44"/>
+        <rect x="520" y="50" width="3" height="20"/>
+        <rect x="530" y="32" width="3" height="56"/>
+        <rect x="540" y="20" width="3" height="80"/>
+        <rect x="550" y="14" width="3" height="92"/>
+        <rect x="560" y="34" width="3" height="52"/>
+        <rect x="570" y="48" width="3" height="24"/>
+        <rect x="580" y="40" width="3" height="40"/>
+        <rect x="590" y="26" width="3" height="68"/>
+        <rect x="600" y="16" width="3" height="88"/>
+        <rect x="610" y="30" width="3" height="60"/>
+        <rect x="620" y="44" width="3" height="32"/>
+        <rect x="630" y="50" width="3" height="20"/>
+        <rect x="640" y="34" width="3" height="52"/>
+        <rect x="650" y="24" width="3" height="72"/>
+        <rect x="660" y="12" width="3" height="96"/>
+        <rect x="670" y="30" width="3" height="60"/>
+        <rect x="680" y="46" width="3" height="28"/>
+        <rect x="690" y="38" width="3" height="44"/>
+        <rect x="700" y="28" width="3" height="64"/>
+        <rect x="710" y="18" width="3" height="84"/>
+        <rect x="720" y="32" width="3" height="56"/>
+        <rect x="730" y="44" width="3" height="32"/>
+        <rect x="740" y="36" width="3" height="48"/>
+        <rect x="750" y="22" width="3" height="76"/>
+        <rect x="760" y="14" width="3" height="92"/>
+        <rect x="770" y="34" width="3" height="52"/>
+        <rect x="780" y="48" width="3" height="24"/>
+        <rect x="790" y="40" width="3" height="40"/>
+      </g>
+    </svg>
+  </div>
+  <p style="color: var(--text-muted); font-size: 12px; font-family: var(--font-mono); text-align: center;">opacity 0.18 · brand-primary · width 3px · gap 7px</p>
+</section>
+
+<section id="a11y">
+  <div class="section-header">
+    <h2>Acessibilidade</h2>
+    <span class="index">13 · acessibilidade</span>
+  </div>
+
+  <p class="t-lede" style="margin-bottom: var(--s-5); max-width: 70ch;">
+    WCAG 2.1 AA é o piso, não o teto. Toda peça nova passa por essa checklist antes
+    de virar produção. A maior parte já vem dos tokens: basta não burlar.
+  </p>
+
+  <ul class="a11y-list">
+    <li>
+      <strong>Contraste · WCAG AA</strong>
+      <span>4.5:1 para texto normal · 3:1 para texto grande (≥18px regular ou ≥14px bold). Verificar com
+      <code>https://webaim.org/resources/contrastchecker/</code>. Texto branco em <code>--brand-primary-deep</code>
+      passa; em <code>--brand-primary</code> falha. Texto em <code>--brand-secondary</code> sempre preto.</span>
+    </li>
+    <li>
+      <strong>Tamanho mínimo de toque</strong>
+      <span>48×48 px (Material 3) · 44×44 (Apple HIG). Token <code>--touch-target-min: 48px</code>. CTAs primários
+      usam <code>--touch-target-primary: 56px</code>. Mín. absoluto WCAG 2.2 SC 2.5.8: 24×24 com 8px de gap.</span>
+    </li>
+    <li>
+      <strong>Tipografia mobile</strong>
+      <span>Input nunca abaixo de 16px: força auto-zoom no Safari iOS. Token <code>--t-mobile-input-min: 16px</code>.
+      Body sempre ≥16px. Line-height body ≥1.35. Line-length ≤75ch.</span>
+    </li>
+    <li>
+      <strong>Foco visível, sempre</strong>
+      <span>Inputs: <code>border-bottom: 1px solid var(--brand-primary)</code>. Botões: outline 2px <code>--state-focus-ring</code>.
+      Nunca remover focus ring sem substituir por algo melhor.</span>
+    </li>
+    <li>
+      <strong>Ícone sem texto → aria-label obrigatório</strong>
+      <span><code>&lt;button aria-label="Fechar"&gt;&lt;i class="ph-light ph-x"&gt;&lt;/i&gt;&lt;/button&gt;</code>. Sem aria-label, screen reader não lê.</span>
+    </li>
+    <li>
+      <strong>Hierarquia de heading</strong>
+      <span>h1 → h2 → h3 sem pular níveis. Um h1 por página. Estrutura semântica antes de visual.</span>
+    </li>
+    <li>
+      <strong>Cor nunca sozinha como diferenciador</strong>
+      <span>Status, erro, sucesso, alerta: sempre combinar cor + ícone OU label OU pattern.
+      Daltônico não enxerga só pelo verde/vermelho.</span>
+    </li>
+    <li>
+      <strong>Reduced motion</strong>
+      <span><code>@media (prefers-reduced-motion: reduce)</code> já no tokens.css: anima em 0.01ms. Toda animação
+      nova deve respeitar isso. Pulse, equalizer, slides: tudo congela se o usuário preferir.</span>
+    </li>
+    <li>
+      <strong>Theme switch acessível</strong>
+      <span>Botão com <code>aria-pressed</code> que reflete estado atual. Persistir preferência em localStorage.
+      Respeitar <code>prefers-color-scheme</code> como default.</span>
+    </li>
+    <li>
+      <strong>Foto + texto = scrim 30-50%</strong>
+      <span>Logo ou texto sobre foto sempre com overlay escuro (dark mode) ou claro (light mode) entre 30-50%
+      para garantir contraste mínimo.</span>
+    </li>
+  </ul>
+</section>
+
+<footer class="footer">
+  <p><strong>eshows · Brand Kit v0.27</strong> · gerado a partir de <code>eshows-design-system/tokens.css</code></p>
+  <p>Fonte canônica viva: <code>eshows-design-system/DESIGN-SYSTEM.md</code> · <code>preview.html</code></p>
+  <p style="margin-top: var(--s-3); opacity: 0.6;">Mantido por Octavio · 2026-06-06</p>
+
+  <div class="changelog" style="max-width: 720px; margin-left: auto; margin-right: auto;">
+    <h3>Changelog</h3>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.27 · 2026-06-07</span>
+      <span class="changelog__note"><strong>Brand kit dividido em dois · varredura anti-IA.</strong> O documento único virou dois arquivos: <code>eshows-brand-kit.html</code> (marca: voz, logo, co-branding, aplicações) e <code>eshows-design-system.html</code> (produto: grid, vidro, componentes, movimento, acessibilidade). CSS e JS passaram a ser externos e compartilhados (<code>eshows-system.css</code> + <code>eshows-system.js</code>): cor, tipografia, ícones e tokens agora têm fonte única, e trocar uma cor virou uma edição só. Antes da divisão, 69 travessões viraram pontuação natural (vírgula, dois-pontos, parênteses) na copy e no changelog, porque travessão em excesso é sinal de texto gerado por IA. Também ficou corrigido um erro antigo no JS de tema, que acessava um botão inexistente e travava os swatches e o efeito do topbar ao rolar.</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.26 · 2026-06-07</span>
+      <span class="changelog__note"><strong>Manifesto · a marca fala com o artista e não se nomeia.</strong> O manifesto foi reescrito em 2ª pessoa, a eshows falando direto com o artista (o herói), e a marca <strong>deixou de se nomear no texto</strong>: aparece só por implicação ("sabemos que você não sonha pequeno", "tem quem te ajude", "Juntos, nós"), nunca se inserindo. Princípio de postura: a eshows não força entrada, o artista é quem chega: "Produto no backstage" levado até a copy. Refino também na Personalidade verbal (a casa "fica tranquila pra cuidar do resto da noite").</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.25 · 2026-06-07</span>
+      <span class="changelog__note"><strong>Copy concreta · muletas eliminadas.</strong> Passada fina sobre a copy de marca com base em pesquisa (Sugarman, Ogilvy, Schwartz, VW/DDB, Mailchimp, Provost). Mortas as muletas: "claro"/"combinado claro"/"horário claro" (clareza se prova mostrando o cachê e a hora, não se anuncia), "vale a saída de casa", "acontecendo melhor", "a casa respirar", e a cena forçada "reconhece pelo som antes de sentar" virou detalhe verdadeiro ("a casa que a galera conhece pela banda da sexta, não pelo cardápio"). Parte do público da frase-mãe passou a "noites que ninguém quer ver terminar". Nova seção <strong>"Régua da copy concreta"</strong> na Linguagem (clareza-se-prova · concreto-e-verdadeiro · sensorial-não-métrico). Regressão zero nas muletas nos três arquivos (.html + .md + .yaml).</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.24 · 2026-06-07</span>
+      <span class="changelog__note"><strong>Revisão de voz · eixo da experiência.</strong> Reescrita ampla da copy de marca (brandkit + <code>marketing_eshows.md</code>) alinhada à tese: o público não quer "música ao vivo" como feature: quer o <strong>momento que não acaba</strong>, e a música é a condutora (Jobs to Be Done). Aposentado o eixo "memória / noite que fica / experiências que ficam"; frases inteiras no lugar de fragmentos elípticos; cenas atuais (o vídeo rodando no grupo, não "a mesa do dia seguinte"). Propósito e assinatura atualizados; "casa com identidade" virou "a casa constrói a sua identidade". Fechamento com auditoria em duas frentes + verificação de regressão (zero ocorrências do eixo aposentado).</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.23 · 2026-06-06</span>
+      <span class="changelog__note"><strong>Reorganização estrutural · seções aglomeradas por tema.</strong> As 16 seções viraram 15, agrupadas em 6 blocos coerentes (Marca · Identidade visual · Superfície &amp; UI · Aplicação · Governança). <strong>Narrativa + Tom de voz fundidos em &ldquo;Linguagem&rdquo;</strong> (fluxo o-quê-dizer → como-escrever) eliminando 4 sobreposições (teste do ouvido, exemplos por território, palavras que esfriam, dizer/não-dizer). Iconografia movida para junto dos átomos visuais; cards-lab renumerado (&ldquo;07b · movimento&rdquo; → &ldquo;09 · vidro vivo&rdquo;). Nav completado (11 → 15 links), índices renumerados 00–14 e removido item de a11y que vazara de outro projeto (RLS/Supabase). Backup: <code>.v0xx-before-reorg-macro.bak</code>.</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.22 · 2026-06-05</span>
+      <span class="changelog__note"><strong>Tom de voz reposicionado para a marca inteira.</strong> A seção deixou de partir de exemplos de produto/pesquisa e passou a orientar toda a eshows: artistas, casas, contratantes, operadores, público e cultura local. Nova regra-mãe: produto no backstage, música ao vivo no palco. Foram adicionados personalidade verbal, exemplos por território, matriz por público, palavras que ajudam/esfriam, naming de sub-produtos e teste do ouvido.</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.21 · 2026-06-04</span>
+      <span class="changelog__note"><strong>Auditoria de voz anti-robótica.</strong> Revisão ampla da narrativa para remover frases prontas, sem cena ou sem fala natural do mercado. Trocas principais: termos internos foram ajustados para a nova linguagem: <strong>backstage</strong>, <strong>Casa com identidade</strong>, <strong>O show é protagonista</strong> e <strong>O backstage amarra tudo para que isso aconteça</strong>. Arquitetura de mensagem e territórios agora partem de situações concretas: horário, cachê, repertório, pagamento, WhatsApp, casa cheia, bar de bairro e palco pequeno.</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.20 · 2026-06-04</span>
+      <span class="changelog__note"><strong>Seção Logo retrabalhada a partir do manual de identidade.</strong> Wordmark agora <strong>vetorizada</strong> (Aller-Bold em curvas): acaba a dependência de fonte instalada, o espaçamento colado ao símbolo e o &ldquo;s&rdquo; cortado na borda. Cores alinhadas ao manual: laranja <code style="font-family:var(--font-mono);">#f05a28</code> + amarelo <code style="font-family:var(--font-mono);">#fbaf3f</code>. Adicionados <strong>conceito/construção</strong> (E+S → equalizador → braços ao alto), <strong>versão vertical</strong>, versões <strong>preto/branco/cinza</strong> (dois tons 90/30), regra de cor reescrita (&ldquo;use só a paleta oficial&rdquo;) e a <strong>herança da marca mutante</strong> como memória. Tamanho mínimo impresso corrigido para 6,0 × 2,0 cm. Correção do logo aplicada em todo o kit (nav, rodapé, co-branding, mockups).</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.19 · 2026-06-04</span>
+      <span class="changelog__note"><strong>Frentes de marketing incorporadas ao guia oficial.</strong> Narrativa recebeu territórios emocionais (noite, palco, cidade, backstage e casa), vocabulário palco/backstage e sistema de fechamentos humanos para social, consolidando as decisões de marketing que ainda não estavam explícitas no documento.</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.18 · 2026-06-03</span>
+      <span class="changelog__note"><strong>Alinhamento global refinado.</strong> Header e conteúdo agora usam a mesma largura externa, seções têm régua única de padding, ledes e blocos internos alinham com o header, cards/grids/tabelas/tokens receberam contenção e espaçamento consistente.</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.17 · 2026-06-03</span>
+      <span class="changelog__note"><strong>Redesign global premium.</strong> Hero em formato pôster, seções tratadas como capítulos, headers recalibrados, glass/halo mais consistente e grids/cards/swatches/tipografia/componentes com ritmo mais editorial e menos documentação técnica.</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.13 · 2026-06-03</span>
+      <span class="changelog__note"><strong>Brand kit mais executável.</strong> Adicionados guia rápido de uso, hierarquia de seções corrigida, separação marca/produto, direção visual/fotográfica, aplicações por canal e antes/depois de copy. Também removido capslock forçado dos statements estratégicos para deixar a leitura mais premium e menos cartaz.</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.12 · 2026-06-03</span>
+      <span class="changelog__note"><strong>Marketing e manifesto de artista atualizados.</strong> Adicionada seção <code>#marketing</code> com princípio Jobs/Nike (produto no backstage, música no palco), campos de comunicação, matriz de públicos, do/don't de copy e filtro de aprovação. Manifesto antigo foi substituído pela versão de vídeo de 1 minuto: artista sonha grande, palco pequeno é começo e a eshows entra como parceira de caminhada. Também foram ajustadas missão, resumo estratégico, tom de voz, exemplos aplicados e red flags para evitar linguagem fria de sistema ou romantização de ficar pequeno. Bump v0.10 → v0.12.</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.10 · 2026-06-03</span>
+      <span class="changelog__note"><strong>Tipografia repaginada · display + corpo.</strong> <strong>Anton → Schibsted Grotesk</strong> no display (grotesca confiante de herança editorial, pesos 400–900 para hierarquia real) e <strong>Inter → Geist</strong> no corpo/UI: fecha o sistema com a Geist Mono já existente (display + texto + código na mesma linhagem). Títulos do sistema (hero, headers de seção, escala type, tagline e naming) agora em <strong>caixa-alta e baixa</strong> com tracking levemente negativo (−0.02em), abandonando o all-caps tipo pôster da Anton e alinhando com o logo minúsculo "eshows". Como a Anton só tinha um peso pesadíssimo, todos os papéis de display ganharam <code>font-weight</code> explícito (600–800) para não cair em regular. Seção Tipografia deixou de forçar Zilla Slab e passou a refletir o sistema real. <strong>Zilla Slab</strong> permanece como serifada editorial das peças públicas (dashboard, templates, EPK, e-mail) e <strong>Aller-Bold</strong> exclusiva do logo. Manifesto, statements de Foundation e mockups mantêm caixa-alta como tratamento expressivo. Bump v0.9 → v0.10.</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.9 · 2026-05-28</span>
+      <span class="changelog__note"><strong>Manifesto oficial da eshows</strong> adicionado em Foundation. 7 parágrafos em Anton uppercase line-height 1.7 com palavras-chave em laranja brand via <code>&lt;em&gt;</code> (música, conexão, potencial, sucesso, inovação, inclusão, ritmo, poder, conquiste, triunfar, comando, vibrar...). Fechamento "Juntos, nós fazemos a <em>música acontecer</em>." em escala maior. Card com receita Liquid Glass + radial gradient brand sutil no canto. <strong>Tagline operacional</strong> atualizada para <strong>"Na eshows, o show é seu!"</strong>, destilação direta do manifesto ("O palco é seu. O show é seu."). Aplicada também no template LinkedIn banner e EPK one-pager. Bump v0.8 → v0.9.</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.8 · 2026-05-28</span>
+      <span class="changelog__note"><strong>Foundation estratégica atualizada com texto oficial da eshows.</strong> Propósito, visão e missão foram incorporados ao brand book canônico da época. <strong>6 Valores oficiais</strong>: Acreditar / Conectar / Inovar / Cuidar / Incluir / Empreender. <strong>Nova seção · 5 Frentes Estratégicas</strong>: eshows Empresas (B2B contratantes), Protagonismo do Artista (escritório digital), Conexão com Público Final, Ambiente Financeiro Integrado (pagamentos + antecipação cachês), Inteligência de Dados, cada uma com card numerado, descrição e keyword tags. Síntese "Em resumo" + nova tagline operacional "Música ao vivo acontece aqui." Removido benchmark do lede do hero. Removidos archetypes/positioning genéricos. Bump v0.7 → v0.8.</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.7 · 2026-05-28</span>
+      <span class="changelog__note"><strong>Galeria de logos reformulada · UX clarificada.</strong> Cards de logo agora têm wrapper <code>.scenario</code> com 3 zonas: <strong>header</strong> (eyebrow numerado + chip mostrando hex do fundo demonstrado), <strong>sample</strong> (com inset bezel sinalizando "vitrine demonstrativa") e <strong>caption</strong> (filename). Resolve confusão visual de "fundo claro no meio do tema dark": agora fica óbvio que o card é um exemplo, não o tema. Mesmo padrão aplicado nos do/don't via <code>.dodont__context</code> badge mini-glass no canto superior esquerdo do sample mostrando "fundo escuro / claro / laranja brand". Bump v0.6 → v0.7.</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.6 · 2026-05-28</span>
+      <span class="changelog__note"><strong>Iconografia padronizada · elegância estrita.</strong> Regra CSS global: todos Phosphor light/thin saem <strong>laranja brand</strong> <code>#f05a28</code> automaticamente (sem precisar classe). Contorno fino sempre. 5 tamanhos canônicos (14/16/18/22/32px) via classes <code>.icon-sm/.icon-md/.icon-lg/.icon-xl</code>. <strong>Overrides automáticos</strong> em CTAs (primary, secondary) e tags: ícone herda cor do parent sem precisar classe. <strong>Variants semânticos explícitos:</strong> <code>.icon--muted/.icon--success/.icon--warn/.icon--danger</code>. Seção Iconografia reformulada com galeria 16 ícones · escala visual · overrides demo · 4 Do/Don't (laranja+fino vs filled/bold/duotone, set único vs emoji+dingbat) · 7 regras canônicas. Bump v0.5 → v0.6.</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.5 · 2026-05-28</span>
+      <span class="changelog__note"><strong>Tags premium</strong> (7 semânticos · 3 tamanhos · 4 variants estruturais: counter, removable, metric, sm/lg) com outline stroke matching cor via <code>color-mix()</code>, dot com glow sutil, hover lift, inner shine. <strong>Chart do mockup reformulado</strong>: gradient area smooth bezier (brand-primary 40%→0%), 4 horizontal guides dashed (opacity 0.18), Y-axis hidden (Semrush Intergalactic pattern), X-axis labels mono muted, marker dot com glow filter + ring concêntrico + bg-canvas core, vertical hover line dashed, tooltip glass flutuante com caret triangular. <strong>Sparklines inline nos KPIs</strong> (32px altura · stroke 1.5px · sem axis nem grid). Refs: Smart Interface Design Patterns (Vitaly Friedman), Cieden Badge UI, Linear, Vercel, Stripe, Semrush Intergalactic D3 chart spec, Recharts best practices. Bump v0.4 → v0.5.</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.4 · 2026-05-28</span>
+      <span class="changelog__note">Cards glass reformulados com receita <strong>Liquid-Glass-inspired</strong> (Apple iOS 26 WWDC 2025). 6 camadas empilhadas: sheen specular radial top-right + tint base + backdrop blur 22px saturate 180% brightness 110% + shadow stack (ambient + brand halo + inner top shine + inner bottom shadow) + rim top 1px luminoso (::before) + noise dithering anti-banding (::after, mix-blend overlay). Hover lift -2px com brand halo expandido. Variants light/dark calibradas separadamente. Bump v0.3 → v0.4. Referências: Apple Liquid Glass WWDC25, Josh Comeau backdrop-filter, NN/G Glassmorphism Best Practices, Manav Kaushal Liquid Glass Engineering.</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.3 · 2026-05-28</span>
+      <span class="changelog__note">Tipografia da documentação migrada de <strong>Zilla Slab → Inter</strong> e <strong>JetBrains Mono → Geist Mono</strong>. Decisão: Inter como chassi neutro pra ler regras técnicas longas; Anton mantém presença em display; Zilla Slab continua intacto em demos de identidade pública (mockup dashboard, templates Instagram, EPK, samples da seção Tipografia, e-mail signature). Aller-Bold permanece exclusivo do logo. Bump v0.2 → v0.3.</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.2 · 2026-05-28</span>
+      <span class="changelog__note">+ Foundation estratégica (Purpose/Mission/Vision/Values/Archetypes/Positioning) · + Co-branding (3 lockups + sponsor tiers) · + Templates de canal (Instagram 1:1/4:5/9:16, LinkedIn 16:9, e-mail signature, EPK one-pager) · + Tom de voz · matriz contexto×público · + Glossário do setor · + Naming sub-produtos · + Logo clear space + min size visualizados · + Motion show energy (pulse, equalizer, wave pattern) · + Acessibilidade ampliada. Bump v0.1 → v0.2.</span>
+    </div>
+    <div class="changelog__entry">
+      <span class="changelog__version">v0.1 · 2026-05-28</span>
+      <span class="changelog__note">Lançamento inicial · espelho de tokens.css v0.1 (2026-05-08). Logo, paleta (brand/sand/ink/status), tipografia, glass, componentes (botões/tags/dashboard mockup), motion timing, tom de voz inicial, iconografia, red flags WCAG.</span>
+    </div>
+  </div>
+
+  <div style="max-width: 720px; margin: var(--s-7) auto 0; padding-top: var(--s-5); border-top: 1px solid var(--border-hairline); text-align: left;">
+    <h3 style="font-family: var(--font-display); font-weight: 700; font-size: 18px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-brand); margin-bottom: var(--s-3);">Próximas adições previstas</h3>
+    <ul style="list-style: none; padding: 0; display: grid; gap: var(--s-2); font-size: 13px;">
+      <li style="padding: var(--s-2) 0; border-bottom: 1px dashed var(--border-hairline);"><strong style="color: var(--text-brand);">v0.3</strong> · Direção de fotografia (palco, artista, plateia, backstage) com moodboard real</li>
+      <li style="padding: var(--s-2) 0; border-bottom: 1px dashed var(--border-hairline);"><strong style="color: var(--text-brand);">v0.4</strong> · Identidade sonora (sonic logo + earcons UI + diretrizes de música em vídeo)</li>
+      <li style="padding: var(--s-2) 0; border-bottom: 1px dashed var(--border-hairline);"><strong style="color: var(--text-brand);">v0.5</strong> · Aplicações físicas (merch, badge de evento, stage signage, papelaria)</li>
+      <li style="padding: var(--s-2) 0;"><strong style="color: var(--text-brand);">v1.0</strong> · Quando ≥10 componentes formais estiverem em produção</li>
+    </ul>
+  </div>
+</footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="eshows-system.js"></script>
+
+</body>
+</html>
