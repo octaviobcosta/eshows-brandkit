@@ -3823,3 +3823,39 @@ body.page-brandkit { --font-body: 'Schibsted Grotesk', system-ui, -apple-system,
 @media (min-width: 1100px) {
   .page-brandkit .rule-grid:has(> :nth-child(6):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* =========================================================================
+   menu com 15 links em coluna unica · vale so no brand kit (body.page-brandkit)
+   O flex-wrap herdado da regra de 1080px quebrava a lista em duas colunas
+   quando os links nao cabiam na altura. Agora a lista nunca quebra, a linha
+   encolhe conforme a altura da janela e, a partir de 600px, o menu e o mesmo
+   painel lateral usado ate 1360px.
+   ========================================================================= */
+@media (max-width: 1360px) {
+  .page-brandkit .topbar__nav { flex-wrap: nowrap; }
+  .page-brandkit .topbar__nav > * { flex: 0 0 auto; }
+  .page-brandkit .topbar__nav a { line-height: 1.15; }
+  .page-brandkit .topbar__nav .theme-toggle { margin-top: 14px; }
+}
+@media (max-width: 599.98px) {
+  .page-brandkit .topbar__nav a {
+    min-height: clamp(44px, calc((100dvh - 190px) / 15), 54px);
+    padding: 4px 2px;
+    font-size: clamp(20px, 2.9dvh, 26px);
+  }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  .page-brandkit .topbar__nav {
+    inset: 0 0 0 auto; width: min(420px, 100vw);
+    padding: 28px 36px 40px;
+    border-left: 1px solid var(--border-hairline);
+    box-shadow: -40px 0 120px -40px rgba(0, 0, 0, 0.55);
+  }
+}
+@media (min-width: 600px) and (max-width: 1360px) {
+  .page-brandkit .topbar__nav a {
+    min-height: clamp(34px, calc((100dvh - 220px) / 15), 50px);
+    padding: 4px 2px;
+    font-size: clamp(17px, 2.5dvh, 22px);
+  }
+}
