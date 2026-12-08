@@ -3543,3 +3543,189 @@ body { overflow-x: clip; }
   /* "nao e som de ambiente" riscado pode quebrar linha no mobile */
   .defende-card { --dc-nowrap: normal; }
 }
+
+/* ==========================================================================
+   v0.42 · revisao dez/2026 · vale so no brand kit (body.page-brandkit)
+   Rollback: apagar este bloco, ou restaurar .backups/2026-12-08-antes-revisao
+   ========================================================================== */
+
+/* Texto corrido em 16px: a propria regra do kit (sinal de alerta "texto corrido abaixo de 16px") */
+.page-brandkit section p[style*="font-size: 14px"],
+.page-brandkit section li[style*="font-size: 14px"],
+.page-brandkit section p[style*="font-size:14px"],
+.page-brandkit .strategy__desc,
+.page-brandkit .card .support,
+.page-brandkit .rulebook__text,
+.page-brandkit .rulebook__lead,
+.page-brandkit .message-card__text,
+.page-brandkit .vocab-line__text,
+.page-brandkit .vocab-panel__note,
+.page-brandkit .closing-card__text,
+.page-brandkit .social-style-card__text,
+.page-brandkit .rule-card__text,
+.page-brandkit .territory-card__care,
+.page-brandkit .territory-card__focus,
+.page-brandkit .energy-card__desc,
+.page-brandkit .filter-card p,
+.page-brandkit .motion-card p,
+.page-brandkit .usekit__step p,
+.page-brandkit .usekit__note,
+.page-brandkit .manifesto__meta p,
+.page-brandkit .override-zone__cond {
+  font-size: 16px !important;
+  line-height: 1.55;
+}
+.page-brandkit .dodont__label,
+.page-brandkit .copy-shift__why,
+.page-brandkit section td { font-size: 15px; line-height: 1.5; }
+
+/* Grades de 5 cards: 3 em cima e 2 embaixo, sem card orfao */
+@media (min-width: 1100px) {
+  .page-brandkit .strategy-grid:has(> :nth-child(5):last-child),
+  .page-brandkit .rule-grid:has(> :nth-child(5):last-child),
+  .page-brandkit .logo-grid:not([style*="grid-template"]):has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .page-brandkit .strategy-grid:has(> :nth-child(5):last-child) > *,
+  .page-brandkit .rule-grid:has(> :nth-child(5):last-child) > *,
+  .page-brandkit .logo-grid:not([style*="grid-template"]):has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+  .page-brandkit .strategy-grid:has(> :nth-child(5):last-child) > :nth-child(n+4),
+  .page-brandkit .rule-grid:has(> :nth-child(5):last-child) > :nth-child(n+4),
+  .page-brandkit .logo-grid:not([style*="grid-template"]):has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 3; }
+  /* 7 estilos de social: 4 em cima e 3 embaixo */
+  .page-brandkit .social-style-map:has(> :nth-child(7):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .page-brandkit .social-style-map:has(> :nth-child(7):last-child) > * { grid-column: span 3; }
+  .page-brandkit .social-style-map:has(> :nth-child(7):last-child) > :nth-child(n+5) { grid-column: span 4; }
+}
+
+/* Historico de versoes recolhido */
+.changelog-fold { margin-top: var(--s-5); }
+.changelog-fold > summary {
+  cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-secondary); padding: 10px 14px; border-radius: var(--r-sm);
+  border: 1px solid var(--border-hairline); background: var(--surface-glass);
+}
+.changelog-fold > summary::-webkit-details-marker { display: none; }
+.changelog-fold > summary::before { content: "+"; color: var(--text-brand); font-size: 14px; }
+.changelog-fold[open] > summary::before { content: "\2212"; }
+.changelog-fold > summary:hover { color: var(--text-primary); }
+.changelog-fold > summary:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
+.changelog-fold[open] > summary { margin-bottom: var(--s-4); }
+
+/* v0.42 · link do rodape e texto dos valores */
+.page-brandkit .footer a { color: var(--text-brand); text-decoration: underline; text-underline-offset: 3px; }
+.page-brandkit .values-list p, .page-brandkit .values-list .value__desc, .page-brandkit .values-list li > span:last-child { font-size: 15px; line-height: 1.5; }
+
+/* ==========================================================================
+   v0.43 · fontes e menu · vale so no brand kit (body.page-brandkit)
+   Rollback: apagar este bloco, ou restaurar .backups/2026-12-08-antes-fontes
+   ========================================================================== */
+
+/* Texto de marca em Schibsted Grotesk. Geist fica para produto e interface (--font-ui). */
+:root { --font-ui: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --font-accent: 'Fraunces', 'Playfair Display', Georgia, serif; }
+body.page-brandkit { --font-body: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.page-brandkit .topbar,
+.page-brandkit .type-row--ui,
+.page-brandkit .btn,
+.page-brandkit .badge,
+.page-brandkit .toast,
+.page-brandkit [class*="mockup"] { --font-body: var(--font-ui); font-family: var(--font-ui); }
+.page-brandkit .type-row--ui .type-row__sample,
+.page-brandkit .type-row--ui .t-eyebrow { font-family: var(--font-ui); }
+
+/* Destaque de titulo: italica serifada na palavra-chave */
+.serif-accent,
+.page-brandkit .manifesto__thesis em,
+.page-brandkit .manifesto__closing em {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 500;
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.015em;
+}
+
+/* Menu: de 901 a 1360px os links nao cabem na barra. Vira botao + painel lateral. */
+@media (min-width: 900.02px) and (max-width: 1360px) {
+  /* o backdrop-filter do topbar cria containing-block p/ position:fixed; remover libera o overlay p/ a viewport */
+  .page-brandkit .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: color-mix(in srgb, var(--bg-elevated) 94%, transparent); }
+  /* botao hamburguer no header */
+  .page-brandkit .nav-burger {
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 5px; width: 44px; height: 44px; padding: 0; flex: 0 0 auto;
+    background: transparent; border: 1px solid var(--border-hairline);
+    border-radius: var(--r-sm); cursor: pointer;
+  }
+  .page-brandkit .nav-burger span { display: block; width: 20px; height: 2px; border-radius: 2px; background: var(--text-primary); transition: background var(--d-1); }
+  .page-brandkit .nav-burger:hover span { background: var(--text-brand); }
+
+  /* o nav vira overlay full-screen */
+  .page-brandkit .topbar__nav {
+    position: fixed; inset: 0; z-index: 400;
+    display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+    gap: 0; height: 100dvh; overflow-y: auto; overscroll-behavior: contain;
+    padding: clamp(20px, 5vw, 30px) clamp(24px, 7vw, 44px) calc(40px + env(safe-area-inset-bottom));
+    background: radial-gradient(125% 80% at 100% 0%, color-mix(in srgb, var(--brand-primary) 16%, transparent), transparent 58%), var(--bg-elevated);
+    transform: translateX(100%); visibility: hidden;
+    transition: transform 0.4s var(--ease-out), visibility 0s linear 0.4s;
+  }
+  .page-brandkit .topbar__nav.is-open { transform: translateX(0); visibility: visible; transition: transform 0.4s var(--ease-out); }
+
+  /* cabecalho do drawer (Navegar + fechar) */
+  .page-brandkit .nav-drawer-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: clamp(14px, 4vw, 22px); margin-bottom: clamp(6px, 2vw, 12px);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .page-brandkit .nav-drawer-head__label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+  .page-brandkit .nav-close {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; padding: 0; font-size: 22px; cursor: pointer;
+    background: transparent; border: 1px solid var(--border-hairline);
+    border-radius: var(--r-sm); color: var(--text-primary);
+  }
+  .page-brandkit .nav-close:hover { color: var(--text-brand); border-color: color-mix(in srgb, var(--brand-primary) 40%, var(--border-hairline)); }
+
+  /* links grandes, editoriais, com bom touch target */
+  .page-brandkit .topbar__nav a {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(21px, 6vw, 27px); letter-spacing: -0.01em;
+    color: var(--text-primary); text-decoration: none;
+    padding: clamp(11px, 2.4vw, 15px) 2px; min-height: 54px;
+    display: flex; align-items: center; border-radius: 0;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .page-brandkit .topbar__nav a:hover, .page-brandkit .topbar__nav a.is-active { background: none; color: var(--text-brand); }
+  .page-brandkit .topbar__nav a:last-child {
+    margin-top: clamp(14px, 3vw, 22px); border-bottom: none;
+    font-family: var(--font-body); font-weight: 600;
+    font-size: clamp(15px, 4vw, 17px); color: var(--text-brand); min-height: 48px;
+  }
+
+  /* revelacao escalonada ao abrir */
+  @media (prefers-reduced-motion: no-preference) {
+    .page-brandkit .topbar__nav.is-open > * { opacity: 0; transform: translateY(12px); animation: navReveal 0.42s var(--ease-out) forwards; }
+    .page-brandkit .topbar__nav.is-open > *:nth-child(1) { animation-delay: 0.03s; }
+    .page-brandkit .topbar__nav.is-open > *:nth-child(2) { animation-delay: 0.06s; }
+    .page-brandkit .topbar__nav.is-open > *:nth-child(3) { animation-delay: 0.09s; }
+    .page-brandkit .topbar__nav.is-open > *:nth-child(4) { animation-delay: 0.12s; }
+    .page-brandkit .topbar__nav.is-open > *:nth-child(5) { animation-delay: 0.15s; }
+    .page-brandkit .topbar__nav.is-open > *:nth-child(6) { animation-delay: 0.18s; }
+    .page-brandkit .topbar__nav.is-open > *:nth-child(7) { animation-delay: 0.20s; }
+    .page-brandkit .topbar__nav.is-open > *:nth-child(8) { animation-delay: 0.22s; }
+    .page-brandkit .topbar__nav.is-open > *:nth-child(9) { animation-delay: 0.24s; }
+    .page-brandkit .topbar__nav.is-open > *:nth-child(n+10) { animation-delay: 0.26s; }
+  }
+
+  /* trava o scroll do body quando o menu esta aberto */
+  body.page-brandkit.nav-open { overflow: hidden; }
+
+  .page-brandkit .topbar { align-items: center; }
+  .page-brandkit .topbar__nav {
+    inset: 0 0 0 auto; width: min(420px, 100vw); flex-wrap: nowrap;
+    padding: 28px 36px 40px;
+    border-left: 1px solid var(--border-hairline);
+    box-shadow: -40px 0 120px -40px rgba(0, 0, 0, 0.55);
+  }
+  .page-brandkit .topbar__nav a { font-size: 22px; min-height: 50px; padding: 10px 2px; }
+  .page-brandkit .topbar__nav a:last-child { font-size: 15px; }
+}
