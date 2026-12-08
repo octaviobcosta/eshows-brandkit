@@ -1,0 +1,19 @@
+eshows · pacote de logos
+
+Versao horizontal (principal)
+  eshows-logo-colorido-fundo-escuro   simbolo colorido, nome claro. Para fundo escuro.
+  eshows-logo-colorido-fundo-claro    simbolo colorido, nome escuro. Para fundo claro.
+  eshows-logo-branco                  tudo branco. Para fundo laranja ou foto escura.
+  eshows-logo-preto                   tudo preto. So quando a impressao nao aceita cor.
+  eshows-logo-cinza                   dois tons de cinza. So quando a impressao nao aceita cor.
+
+Versao vertical (so quando a horizontal nao cabe)
+  eshows-logo-vertical-fundo-escuro
+  eshows-logo-vertical-fundo-claro
+
+Simbolo
+  eshows-simbolo                      avatar, favicon e espacos muito pequenos.
+
+Cada versao vem em SVG (vetor, para qualquer tamanho) e PNG com fundo transparente.
+Nao redesenhe, nao mude as cores, nao distorca e nao recrie o logo em gerador de imagem.
+Regras completas: secao Logo do brand kit.
