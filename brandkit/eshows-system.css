@@ -3577,7 +3577,7 @@ body { overflow-x: clip; }
 }
 .page-brandkit .dodont__label,
 .page-brandkit .copy-shift__why,
-.page-brandkit section td { font-size: 15px; line-height: 1.5; }
+.page-brandkit section td { font-size: 16px; line-height: 1.5; }
 
 /* Grades de 5 cards: 3 em cima e 2 embaixo, sem card orfao */
 @media (min-width: 1100px) {
@@ -3613,7 +3613,7 @@ body { overflow-x: clip; }
 
 /* v0.42 · link do rodape e texto dos valores */
 .page-brandkit .footer a { color: var(--text-brand); text-decoration: underline; text-underline-offset: 3px; }
-.page-brandkit .values-list p, .page-brandkit .values-list .value__desc, .page-brandkit .values-list li > span:last-child { font-size: 15px; line-height: 1.5; }
+.page-brandkit .values-list p, .page-brandkit .values-list .value__desc, .page-brandkit .values-list li > span:last-child { font-size: 16px; line-height: 1.5; }
 
 /* ==========================================================================
    v0.43 · fontes e menu · vale so no brand kit (body.page-brandkit)
@@ -3859,3 +3859,6 @@ body.page-brandkit { --font-body: 'Schibsted Grotesk', system-ui, -apple-system,
     font-size: clamp(17px, 2.5dvh, 22px);
   }
 }
+
+/* v0.46 · assinatura de e-mail: logo no tamanho minimo da secao Logo */
+.page-brandkit .email-sig svg { height: 24px; }
